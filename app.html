@@ -246,7 +246,7 @@
                         <label style="font-size: 10px;">ព្រឹកចាប់ពី៖</label>
                         <input type="time" id="globalStartMorning" value="07:00" onchange="updateCustomTimeSlots()" style="width: 80px; font-size: 10px;">
                         <label style="font-size: 10px;">ដល់៖</label>
-                        <input type="time" id="globalEndMorning" value="11:00" onchange="updateCustomTimeSlots()" style="width: 80px; font-size: 10px;">
+                        <input type="time" id="globalEndMorning" value="12:00" onchange="updateCustomTimeSlots()" style="width: 80px; font-size: 10px;">
                         
                         <label style="font-size: 10px; margin-left: 10px;">ល្ងាចចាប់ពី៖</label>
                         <input type="time" id="globalStartAfternoon" value="13:00" onchange="updateCustomTimeSlots()" style="width: 80px; font-size: 10px;">
@@ -565,11 +565,11 @@
 </div>
 <script>
     let entries = JSON.parse(localStorage.getItem('teacherTasks')) || [];
-    const baseMorningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00",];
+    const baseMorningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00", "11:00 - 12:00"];
     const baseAfternoonSlots = ["13:00 - 14:00", "14:00 - 15:00", "15:00 - 16:00", "16:00 - 17:00"];
     
     // ម៉ោងពេលព្រឹក ៤ និង ពេលល្ងាច ៤ តាមទម្រង់ដើម
-    let morningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00"];
+    let morningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00", "11:00 - 12:00"];
     let afternoonSlots = ["13:00 - 14:00", "14:00 - 15:00", "15:00 - 16:00", "16:00 - 17:00"];
     let allSlots = [...morningSlots, ...afternoonSlots];
 
@@ -1437,7 +1437,7 @@
                 html += `</tr>`;
             });
 
-            html += `<tr><td class="afternoon-break">11:00 - 13:00</td><td colspan="6" class="afternoon-break">សម្រាក / ពេលរសៀល</td></tr>`;
+            html += `<tr><td class="afternoon-break">12:00 - 13:00</td><td colspan="6" class="afternoon-break">សម្រាក / ពេលរសៀល</td></tr>`;
 
             afternoonSlots.forEach(slot => {
                 html += `<tr><td style="font-weight:bold; background:#f9f9f9;">${slot}</td>`;
