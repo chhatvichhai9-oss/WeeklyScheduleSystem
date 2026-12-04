@@ -101,7 +101,8 @@
         }
         .modal-content {
             background-color: #fefefe; margin: 1.2% auto; padding: 18px;
-            border: 1px solid #888; width: 96%; max-width: 1350px;
+            border: 1px solid #888; width: 97%; max-width: 1680px;
+            min-height: 82vh;
             border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             font-family: 'Khmer OS Content';
         }
@@ -113,6 +114,26 @@
         .adv-tab-btn.active { background: #1a5276; color: white; border-color: #1a5276; }
         .adv-panel { display: none; }
         .adv-panel.active { display: block; }
+
+        /* យ៉ាងតិច ៨ ជួរឈរសម្រាប់ជួរដាក់ថ្នាក់ក្នុងជំហានទី ១ ធំទូលាយស្មើជំហានទី ២ */
+        .class-configs-grid {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(155px, 1fr));
+            gap: 8px;
+            min-height: 380px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        @media (max-width: 1450px) {
+            .class-configs-grid { grid-template-columns: repeat(5, minmax(160px, 1fr)); }
+        }
+        @media (max-width: 950px) {
+            .class-configs-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .class-configs-grid { grid-template-columns: repeat(1, minmax(160px, 1fr)); }
+        }
 
         .sub-slot-box {
             display: inline-flex; flex-direction: column; gap: 2px;
@@ -335,7 +356,7 @@
                 <span style="font-size: 10.5px; color: #555; margin-left: auto;">* ទិន្នន័យថ្នាក់ និងមុខវិជ្ជានឹងត្រូវរក្សាទុកស្វ័យប្រវត្តិ</span>
             </div>
 
-            <div id="classConfigsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; max-height: 380px; overflow-y: auto; padding: 4px;"></div>
+            <div id="classConfigsContainer" class="class-configs-grid"></div>
 
             <div style="text-align: right; margin-top: 12px; border-top: 1px solid #ddd; padding-top: 10px;">
                 <button type="button" onclick="switchAdvTab(2)" style="background: #1a5276; color: white; border: none; padding: 7px 16px; border-radius: 5px; font-weight: bold; cursor: pointer;">បន្តទៅជំហានទី ២ (បញ្ចូលឈ្មោះគ្រូទាំងអស់) ➔</button>
@@ -380,7 +401,7 @@
                 <button type="button" onclick="addTeacherMasterRow()" style="background: #2980b9; color: white; border: none; padding: 4px 10px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;">+ បន្ថែមឈ្មោះគ្រូ</button>
             </div>
 
-            <div style="max-height: 360px; overflow-y: auto; border: 1px solid #bdc3c7; border-radius: 5px;">
+            <div style="max-height: 460px; overflow-y: auto; border: 1px solid #bdc3c7; border-radius: 5px;">
                 <table style="width: 100%; border-collapse: collapse; margin: 0;">
                     <thead style="position: sticky; top: 0; z-index: 10;">
                         <tr>
@@ -413,7 +434,7 @@
 
 <!-- Modal សម្រាប់បង្ហាញកាលវិភាគគ្រូជាបុគ្គល -->
 <div id="teacherScheduleModal" class="modal">
-    <div class="modal-content" style="max-width: 1000px;">
+    <div class="modal-content" style="max-width: 1000px; min-height: auto;">
         <span class="close-btn" onclick="closeTeacherScheduleModal()">&times;</span>
         <div id="teacherSchedulePrintArea"></div>
         <div style="text-align: center; margin-top: 15px;">
@@ -654,38 +675,38 @@
         let html = "";
         classConfigs.forEach((cls, cIdx) => {
             const totalClassHours = cls.subjects.reduce((sum, item) => sum + (parseInt(item.hours) || 0), 0);
-            let copyOptions = `<option value="">📋 ចម្លងមុខវិជ្ជាពីថ្នាក់...</option>`;
+            let copyOptions = `<option value="">📋 ចម្លងពីថ្នាក់...</option>`;
             classConfigs.forEach((otherCls, oIdx) => {
                 if (oIdx !== cIdx) copyOptions += `<option value="${oIdx}">ថ្នាក់ ${otherCls.className}</option>`;
             });
 
             html += `
-            <div style="background: #f8f9fa; border: 1.5px solid #2980b9; border-radius: 6px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div style="background: #f8f9fa; border: 1.5px solid #2980b9; border-radius: 6px; padding: 5px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
                 <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: #2980b9; color: white; padding: 4px 8px; border-radius: 4px; margin-bottom: 6px;">
-                        <strong style="font-size: 12px;">🏫 ថ្នាក់៖ ${cls.className} (សរុប ${totalClassHours} ម៉ោង)</strong>
-                        <button type="button" onclick="deleteClassConfig(${cIdx})" style="background: #e74c3c; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">លុបថ្នាក់</button>
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: #2980b9; color: white; padding: 3px 5px; border-radius: 4px; margin-bottom: 4px; gap: 3px;">
+                        <strong style="font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">🏫 ${cls.className} (${totalClassHours}ម៉)</strong>
+                        <button type="button" onclick="deleteClassConfig(${cIdx})" style="background: #e74c3c; color: white; border: none; padding: 1px 4px; border-radius: 3px; cursor: pointer; font-size: 9px; flex-shrink: 0;">លុប</button>
                     </div>
-                    <div style="margin-bottom: 6px;">
-                        <select onchange="copySubjectsFromClass(${cIdx}, this.value)" style="width: 100%; font-size: 10px; padding: 2px 4px; background: #ebf5fb;">
+                    <div style="margin-bottom: 4px;">
+                        <select onchange="copySubjectsFromClass(${cIdx}, this.value)" style="width: 100%; font-size: 9px; padding: 2px 3px; background: #ebf5fb;">
                             ${copyOptions}
                         </select>
                     </div>
-                    <div style="display: flex; flex-direction: column; gap: 4px;">`;
+                    <div style="display: flex; flex-direction: column; gap: 3px;">`;
 
             cls.subjects.forEach((item, sIdx) => {
                 html += `
-                        <div style="display: grid; grid-template-columns: 3fr 1.2fr auto; gap: 4px; align-items: center;">
-                            <input type="text" list="subjectListOptions" value="${item.sub}" placeholder="ជ្រើស/វាយមុខវិជ្ជា" onchange="updateClassSubject(${cIdx}, ${sIdx}, 'sub', this.value)" style="font-size: 10.5px; padding: 3px;">
-                            <input type="number" min="1" max="24" value="${item.hours}" placeholder="ម៉ោង" onchange="updateClassSubject(${cIdx}, ${sIdx}, 'hours', this.value); renderClassConfigs();" style="font-size: 10.5px; padding: 3px; text-align: center;">
-                            <button type="button" onclick="removeSubjectFromClass(${cIdx}, ${sIdx})" style="background: #e74c3c; color: white; border: none; padding: 3px 6px; border-radius: 3px; cursor: pointer; font-size: 10px;">✕</button>
+                        <div style="display: grid; grid-template-columns: 1fr 38px auto; gap: 2px; align-items: center;">
+                            <input type="text" list="subjectListOptions" value="${item.sub}" placeholder="មុខវិជ្ជា" onchange="updateClassSubject(${cIdx}, ${sIdx}, 'sub', this.value)" style="font-size: 9.5px; padding: 2px 3px; min-width: 0;">
+                            <input type="number" min="1" max="24" value="${item.hours}" placeholder="ម៉ោង" onchange="updateClassSubject(${cIdx}, ${sIdx}, 'hours', this.value); renderClassConfigs();" style="font-size: 9.5px; padding: 2px 1px; text-align: center; width: 100%; box-sizing: border-box;">
+                            <button type="button" onclick="removeSubjectFromClass(${cIdx}, ${sIdx})" style="background: #e74c3c; color: white; border: none; padding: 2px 4px; border-radius: 3px; cursor: pointer; font-size: 9px;">✕</button>
                         </div>`;
             });
 
             html += `
                     </div>
                 </div>
-                <button type="button" onclick="addSubjectToClass(${cIdx})" style="margin-top: 6px; width: 100%; background: #eef2f7; color: #1a5276; border: 1px dashed #2980b9; padding: 3px; border-radius: 4px; cursor: pointer; font-size: 10.5px; font-weight: bold;">+ បន្ថែមមុខវិជ្ជាក្នុងថ្នាក់ ${cls.className}</button>
+                <button type="button" onclick="addSubjectToClass(${cIdx})" style="margin-top: 5px; width: 100%; background: #eef2f7; color: #1a5276; border: 1px dashed #2980b9; padding: 3px; border-radius: 4px; cursor: pointer; font-size: 9.5px; font-weight: bold;">+ បន្ថែមមុខវិជ្ជា</button>
             </div>`;
         });
 
@@ -797,7 +818,6 @@
         saveAdvConfigs();
     }
 
-    // ជួយពិនិត្យថាតើ slot (ឧ. "07:00 - 08:00") ស្ថិតក្នុងចន្លោះម៉ោង [startStr, endStr] ឬអត់
     function isSlotWithinTimeRange(slotStr, startStr, endStr) {
         if (!slotStr || !startStr || !endStr) return true;
         const parts = slotStr.split(" - ");
@@ -845,7 +865,6 @@
                 return `<label><input type="checkbox" ${checked} onchange="toggleTeacherDay(${tIdx}, '${dVal}')">${daysKh[dIdx]}</label>`;
             }).join("");
 
-            // បង្ហាញប្រអប់ជ្រើសរើសម៉ោងចាប់ពី ... ដល់ ... តាមពេលដែលគ្រូរូបនោះបានរើស
             let timeRangeControlsHtml = "";
             if (teacher.session === "morning" || teacher.session === "all") {
                 timeRangeControlsHtml += `
