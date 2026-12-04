@@ -2,10 +2,7 @@
 <html lang="km">
 <head>
     <script>
-    // ពិនិត្យមើលថាតើបានឆ្លងកាត់ការ Login ស្មោះស្ម័គ្រហើយឬនៅ
     const isLoggedIn = localStorage.getItem("isLoggedIn") || sessionStorage.getItem("currentUser");
-    
-    // បើសិនជាគ្មានទិន្នន័យបញ្ជាក់ថាបាន Login ទេ វានឹងច្រានចោលទៅទំព័រ login វិញ
     if (!isLoggedIn) {
         alert("⚠️ សូមមេត្តាចូលប្រព័ន្ធដោយប្រើប្រាស់ឈ្មោះ និងពាក្យសម្ងាត់ជាមុនសិន!");
         window.location.href = "index.html";
@@ -28,26 +25,23 @@
         .header-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2px; padding-top: 2px; }
         .school-side { width: 100%; text-align: left; padding-bottom: 2px; }
         .nation-side { width: 30%; text-align: center; }
-        .top-action-bar { display: flex; gap: 4px; margin-top: 5px; }
-        .school-input { border: none; border-bottom: 1px dashed #ccc; font-family: 'Khmer OS Muol Light'; font-size: 12px; color: #1a5276; width: 100%; background: transparent; }
-        .school-input:focus { outline: none; border-bottom: 1px solid var(--main-color); }
         .nation-title { font-family: 'Khmer OS Muol Light'; font-size: 14px; margin-bottom: 2px; }
         .nation-motto { font-family: 'Khmer OS Muol Light'; font-size: 12px; position: relative; display: inline-block; }
         .nation-motto::after { content: "~~~"; display: block; line-height: 0.5; font-size: 10px; }
         .sticky-header-container {
-            position: sticky;
-            top: 0;
-            background: white;
-            z-index: 100;
-            padding-bottom: 5px;
-            border-bottom: 2px solid var(--main-color);
+            position: sticky; top: 0; background: white; z-index: 100;
+            padding-bottom: 5px; border-bottom: 2px solid var(--main-color);
         }
         h2 { font-family: 'Khmer OS Muol Light', serif; color: #1a5276; text-align: center; font-size: 14px; margin: 5px 0; clear: both; }
         .color-picker-section {
-            display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: -5px; margin-bottom: 8px; padding: 3px; background: #fff; border: 1px solid #eee; border-radius: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: -5px; margin-bottom: 8px; padding: 3px; background: #fff;
+            border: 1px solid #eee; border-radius: 15px;
         }
         .form-section { 
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 1px; background: #faf8f8; padding: 3px; border: 1px solid var(--main-color); border-radius: 6px; margin-bottom: 8px; 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1px; background: #faf8f8; padding: 3px; border: 1px solid var(--main-color);
+            border-radius: 6px; margin-bottom: 8px; 
         }
         select, input, button { padding: 4px 6px; border: 1px solid #bdc3c7; border-radius: 4px; font-family: 'Khmer OS Content'; font-size: 12px; }
         .btn-print { background-color: var(--main-color); color: white; border: none; font-weight: bold; padding: 5.5px 12px; font-size: 11.5px; cursor: pointer; border-radius: 4px; transition: 0.3s; white-space: nowrap; }
@@ -65,15 +59,7 @@
         .footer-sig-box { text-align: center; width: 45%; }
 
         .master-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-        .vertical-text {
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-            text-align: center;
-            vertical-align: middle;
-            white-space: nowrap;
-            font-family: 'Khmer OS Muol Light';
-            font-size: 12px;
-        }
+        .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; vertical-align: middle; white-space: nowrap; font-family: 'Khmer OS Muol Light'; font-size: 12px; }
         .master-container { margin-top: 10px; overflow-x: auto; border: 2px solid #34495e; border-radius: 2px; padding: 4px; background: #fff; page-break-after: always; }
         .master-table th { font-size: 10px !important; padding: 3px 1px; }
         .master-table td { font-size: 10px !important; padding: 2px 1px; min-width: 60px; }
@@ -93,16 +79,6 @@
         .attendance-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         .attendance-table th, .attendance-table td { border: 1px solid #000; text-align: center; padding: 4px 2px; font-size: 11px; }
         .attendance-table thead th { background-color: #f2f2f2; color: #000; font-family: 'Khmer OS Muol Light'; font-size: 11px; text-align: center; }
-        .attendance-table th:nth-child(1), .attendance-table td:nth-child(1) { width: 15px; }
-        .attendance-table th:nth-child(2) { width: 80px; font-size: 11px !important; text-align: center; } 
-        .attendance-table td:nth-child(2) { width: 80px; font-size: 11px !important; white-space: nowrap; text-align: left; padding-left: 5px; }
-        .attendance-table th:nth-child(3), .attendance-table td:nth-child(3) { width: 10px; font-size: 10px !important; }
-        .attendance-table th:nth-child(4), .attendance-table td:nth-child(4) { width: 45px; font-size: 9px !important; }
-        .attendance-table th.morning-slot, .attendance-table td.morning-slot,
-        .attendance-table th.afternoon-slot, .attendance-table td.afternoon-slot { width: auto; font-size: 12px !important; }
-        .attendance-table th:nth-child(13), .attendance-table td:nth-child(13) { width: 10px; }
-        .attendance-table th:nth-child(14), .attendance-table td:nth-child(14) { width: 10px; }
-        .attendance-table th:nth-child(15), .attendance-table td:nth-child(15) { width: 45px; }
         .free-slot { background-color: #d1d1d1 !important; } 
         .busy-slot { background-color: #ffffff !important; }
 
@@ -119,62 +95,53 @@
         .note-column ul { list-style-type: none; padding-left: 0; }
         .note-column li::before { content: "- "; }
 
-        /* ស្ទីលសម្រាប់ផ្ទាំងម៉ូដាល (Modal) កំណត់កម្រិតខ្ពស់ */
         .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1000; 
-            left: 0; top: 0; 
-            width: 100%; height: 100%; 
-            overflow: auto; 
-            background-color: rgba(0,0,0,0.6); 
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6);
         }
         .modal-content {
-            background-color: #fefefe;
-            margin: 1.5% auto;
-            padding: 18px;
-            border: 1px solid #888;
-            width: 94%;
-            max-width: 1200px;
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background-color: #fefefe; margin: 1.2% auto; padding: 18px;
+            border: 1px solid #888; width: 96%; max-width: 1320px;
+            border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             font-family: 'Khmer OS Content';
         }
-        .close-btn {
-            color: #e74c3c;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-            line-height: 20px;
-        }
+        .close-btn { color: #e74c3c; float: right; font-size: 28px; font-weight: bold; cursor: pointer; line-height: 20px; }
         .close-btn:hover { color: black; }
 
-        /* ស្ទីលសម្រាប់ Tab ក្នុង Modal */
         .adv-tabs { display: flex; gap: 6px; border-bottom: 2px solid #1a5276; margin-bottom: 12px; padding-bottom: 5px; }
         .adv-tab-btn { background: #e8f4fd; color: #1a5276; border: 1px solid #b3d7f5; padding: 6px 14px; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 11.5px; }
         .adv-tab-btn.active { background: #1a5276; color: white; border-color: #1a5276; }
         .adv-panel { display: none; }
         .adv-panel.active { display: block; }
 
-        /* ស្ទីលប្រអប់គ្រីសមុខវិជ្ជាតាមថ្នាក់ */
-        .assign-chip {
+        /* ស្ទីលប្រអប់មុខវិជ្ជា និងជ្រើសម៉ោងសម្រាប់គ្រូម្នាក់ៗ */
+        .sub-slot-box {
             display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 7px;
+            flex-direction: column;
+            gap: 2px;
+            padding: 3px 6px;
             border: 1px solid #cbd5e1;
-            border-radius: 4px;
+            border-radius: 5px;
             background: #fff;
             font-size: 10px;
-            cursor: pointer;
-            user-select: none;
-            transition: 0.15s;
+            vertical-align: top;
+            margin: 2px;
         }
-        .assign-chip:hover { border-color: #2980b9; }
-        .assign-chip.checked { background: #d4efdf; border-color: #27ae60; color: #145a32; font-weight: bold; }
-        .assign-chip.taken-other { background: #fadbd8; border-color: #e74c3c; color: #78281f; opacity: 0.75; }
-        
+        .sub-slot-box.checked { background: #eafaf1; border-color: #27ae60; }
+        .sub-slot-box.taken-other { background: #fadbd8; border-color: #e74c3c; opacity: 0.75; }
+        .sub-slot-header { display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+        .sub-slot-header.checked { color: #145a32; font-weight: bold; }
+        .sub-slot-header.taken-other { color: #78281f; }
+        .sub-time-picker { display: flex; gap: 2px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
+        .sub-time-picker select { font-size: 9px; padding: 1px 2px; border-radius: 3px; border: 1px solid #85c1e9; background: #f8fbff; }
+
+        .teacher-days-bar {
+            display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+            background: #f4f8fb; padding: 4px 6px; border-radius: 4px;
+            border: 1px solid #d6eaf8; margin-bottom: 5px; font-size: 10px;
+        }
+        .teacher-days-bar label { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+
         @media print {
             .sticky-header-container, button, .tab-container, .color-picker-section, .top-action-bar, .form-section { display: none !important; }
             .day-content { display: none !important; } 
@@ -281,7 +248,7 @@
                 <option value="អង់គ្លេស(E)">
                 <option value="បារាំង(FR)">
                 <option value="គេហះ(He)">
-                <option value="បច្ចេកវិជ្ជា(ICT)">
+                <option value="បច្ចេកវិទ្យា(ICT)">
                 <option value="អប់រំសិល្បៈ(Art)">
                 <option value="កីឡា(Ed)">
                 <option value="អប់រំកាយ(PE)">
@@ -347,53 +314,41 @@
     </div>
 </div>
 
-<!-- 🟢 Modal សម្រាប់កំណត់កម្រិតខ្ពស់ (កំណត់ថ្នាក់/មុខវិជ្ជា និង គ្រូទាំងអស់) -->
+<!-- 🟢 Modal សម្រាប់កំណត់កម្រិតខ្ពស់ -->
 <div id="advancedModal" class="modal">
     <div class="modal-content">
         <span class="close-btn" onclick="closeAdvancedModal()">&times;</span>
         <h3 style="color: #1a5276; font-family: 'Khmer OS Muol Light'; text-align: center; margin: 0 0 10px 0;">⚙️ ប្រព័ន្ធកំណត់ថ្នាក់ មុខវិជ្ជា និងចែកកាលវិភាគគ្រូទាំងអស់ស្វ័យប្រវត្តិ</h3>
         
-        <!-- ប៊ូតុងប្តូរជំហាន -->
         <div class="adv-tabs">
             <button type="button" class="adv-tab-btn active" id="tabBtnStep1" onclick="switchAdvTab(1)">📚 ជំហានទី ១៖ កំណត់ឈ្មោះថ្នាក់ និងមុខវិជ្ជាតាមថ្នាក់</button>
             <button type="button" class="adv-tab-btn" id="tabBtnStep2" onclick="switchAdvTab(2)">👨‍🏫 ជំហានទី ២៖ បញ្ចូលឈ្មោះគ្រូទាំងអស់ & គ្រីសមុខវិជ្ជាបង្រៀន</button>
         </div>
 
-        <!-- 🟢 ជំហានទី ១៖ កំណត់ថ្នាក់ និងមុខវិជ្ជាតាមថ្នាក់ -->
+        <!-- ជំហានទី ១ -->
         <div id="advPanel1" class="adv-panel active">
             <div style="display: flex; gap: 6px; align-items: center; background: #eef7fc; padding: 8px; border-radius: 5px; border: 1px solid #3498db; margin-bottom: 10px; flex-wrap: wrap;">
                 <strong style="font-size: 11px; color: #1a5276;">➕ បង្កើតថ្នាក់ថ្មី៖</strong>
-                <input type="text" id="newClassNameInput" placeholder="ឈ្មោះថ្នាក់ (ឧ. ៧ក, ៨ក, ៩ក...)" style="width: 180px; font-size: 11px;">
+                <input type="text" id="newClassNameInput" placeholder="ឈ្មោះថ្នាក់ (ឧ. ៧A, ៨A, ៩A...)" style="width: 180px; font-size: 11px;">
                 <button type="button" onclick="addClassConfig()" style="background: #27ae60; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;">+ បន្ថែមថ្នាក់</button>
                 <span style="font-size: 10.5px; color: #555; margin-left: auto;">* ទិន្នន័យថ្នាក់ និងមុខវិជ្ជានឹងត្រូវរក្សាទុកស្វ័យប្រវត្តិ</span>
             </div>
 
-            <div id="classConfigsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; max-height: 380px; overflow-y: auto; padding: 4px;">
-                <!-- បញ្ជីថ្នាក់ និងមុខវិជ្ជានីមួយៗនឹងបង្ហាញទីនេះ -->
-            </div>
+            <div id="classConfigsContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; max-height: 380px; overflow-y: auto; padding: 4px;"></div>
 
             <div style="text-align: right; margin-top: 12px; border-top: 1px solid #ddd; padding-top: 10px;">
                 <button type="button" onclick="switchAdvTab(2)" style="background: #1a5276; color: white; border: none; padding: 7px 16px; border-radius: 5px; font-weight: bold; cursor: pointer;">បន្តទៅជំហានទី ២ (បញ្ចូលឈ្មោះគ្រូទាំងអស់) ➔</button>
             </div>
         </div>
 
-        <!-- 🟢 ជំហានទី ២៖ បញ្ចូលឈ្មោះគ្រូទាំងអស់ និងគ្រីសយកថ្នាក់/មុខវិជ្ជា -->
+        <!-- ជំហានទី ២ -->
         <div id="advPanel2" class="adv-panel">
-            <!-- ការកំណត់លក្ខខណ្ឌចែកម៉ោងទូទៅ -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; background: #fef9e7; padding: 8px; border-radius: 6px; border: 1px solid #f1c40f; margin-bottom: 10px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; background: #fef9e7; padding: 8px; border-radius: 6px; border: 1px solid #f1c40f; margin-bottom: 10px;">
                 <div>
-                    <label style="font-weight: bold; font-size: 10.5px;">ទម្រង់ម៉ោងបង្រៀន៖</label>
+                    <label style="font-weight: bold; font-size: 10.5px;">ទម្រង់ម៉ោងបង្រៀន (លំនាំដើម)៖</label>
                     <select id="advBlockHours" style="width: 100%; font-size: 10.5px;">
                         <option value="2" selected>២ ម៉ោងជាប់គ្នា (បើសល់ ១ ដាក់ ១)</option>
                         <option value="1">១ ម៉ោងដាច់ដោយឡែកពីគ្នា</option>
-                    </select>
-                </div>
-                <div>
-                    <label style="font-weight: bold; font-size: 10.5px;">ពេលបង្រៀន៖</label>
-                    <select id="advTimeSession" style="width: 100%; font-size: 10.5px;">
-                        <option value="all" selected>ព្រឹកមុន ពេញទើបដាក់ល្ងាច</option>
-                        <option value="morning">ពេលព្រឹកតែប៉ុណ្ណោះ</option>
-                        <option value="afternoon">ពេលល្ងាចតែប៉ុណ្ណោះ</option>
                     </select>
                 </div>
                 <div>
@@ -413,16 +368,9 @@
                         </select>
                     </div>
                 </div>
-                <div>
-                    <label style="font-weight: bold; font-size: 10.5px;">ថ្ងៃបង្រៀនប្រចាំសប្តាហ៍៖</label>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; margin-top: 2px;">
-                        <label><input type="checkbox" name="advDay" value="Monday" checked> ចន្ទ</label>
-                        <label><input type="checkbox" name="advDay" value="Tuesday" checked> អង្គារ</label>
-                        <label><input type="checkbox" name="advDay" value="Wednesday" checked> ពុធ</label>
-                        <label><input type="checkbox" name="advDay" value="Thursday" checked> ព្រហ</label>
-                        <label><input type="checkbox" name="advDay" value="Friday" checked> សុក្រ</label>
-                        <label><input type="checkbox" name="advDay" value="Saturday"> សៅរ៍</label>
-                    </div>
+                <div style="grid-column: span 2;">
+                    <span style="font-size: 10.5px; color: #7d6608; font-weight: bold;">💡 ក្នុងជួរគ្រូម្នាក់ៗខាងក្រោម៖</span>
+                    <span style="font-size: 10px; color: #444;">អាចគ្រីសជ្រើស <b>ថ្ងៃ</b> និង <b>ពេលព្រឹក/ល្ងាច</b> ដាច់ដោយឡែកសម្រាប់គ្រូម្នាក់ៗបាន ហើយបន្ទាប់ពីគ្រីសមុខវិជ្ជា លោកគ្រូអាចជ្រើស <b>ថ្ងៃ និងម៉ោងជាក់លាក់</b> ផ្ទាល់បាន។</span>
                 </div>
             </div>
 
@@ -431,24 +379,21 @@
                 <button type="button" onclick="addTeacherMasterRow()" style="background: #2980b9; color: white; border: none; padding: 4px 10px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 11px;">+ បន្ថែមឈ្មោះគ្រូ</button>
             </div>
 
-            <!-- តារាងគ្រូទាំងអស់ -->
-            <div style="max-height: 330px; overflow-y: auto; border: 1px solid #bdc3c7; border-radius: 5px;">
+            <div style="max-height: 360px; overflow-y: auto; border: 1px solid #bdc3c7; border-radius: 5px;">
                 <table style="width: 100%; border-collapse: collapse; margin: 0;">
                     <thead style="position: sticky; top: 0; z-index: 10;">
                         <tr>
                             <th style="width: 25px;">ល.រ</th>
-                            <th style="width: 140px;">ឈ្មោះគ្រូ</th>
+                            <th style="width: 135px;">ឈ្មោះគ្រូ</th>
                             <th style="width: 65px;">ភេទ</th>
-                            <th style="width: 95px;">ទូរស័ព្ទ</th>
-                            <th style="width: 80px;">បន្ទុកថ្នាក់</th>
-                            <th>គ្រីសយកថ្នាក់ និងមុខវិជ្ជាដែលបង្រៀន</th>
-                            <th style="width: 55px;">សរុបម៉ោង</th>
+                            <th style="width: 90px;">ទូរស័ព្ទ</th>
+                            <th style="width: 75px;">បន្ទុកថ្នាក់</th>
+                            <th>កំណត់ថ្ងៃ ពេលព្រឹក/ល្ងាច គ្រីសមុខវិជ្ជា និងជ្រើសម៉ោង</th>
+                            <th style="width: 58px;">សរុបម៉ោង</th>
                             <th style="width: 30px;">លុប</th>
                         </tr>
                     </thead>
-                    <tbody id="teachersMasterBody">
-                        <!-- ជួរគ្រូនីមួយៗនឹងបង្ហាញទីនេះ -->
-                    </tbody>
+                    <tbody id="teachersMasterBody"></tbody>
                 </table>
             </div>
 
@@ -465,7 +410,7 @@
     </div>
 </div>
 
-<!-- 🟢 Modal សម្រាប់បង្ហាញកាលវិភាគគ្រូជាបុគ្គល -->
+<!-- Modal សម្រាប់បង្ហាញកាលវិភាគគ្រូជាបុគ្គល -->
 <div id="teacherScheduleModal" class="modal">
     <div class="modal-content" style="max-width: 1000px;">
         <span class="close-btn" onclick="closeTeacherScheduleModal()">&times;</span>
@@ -479,15 +424,25 @@
 <script>
     let entries = JSON.parse(localStorage.getItem('teacherTasks')) || [];
     
-    // 🟢 ទិន្នន័យកំណត់ថ្នាក់ និងមុខវិជ្ជាតាមថ្នាក់ (ជំហានទី ១)
     let classConfigs = JSON.parse(localStorage.getItem('advClassConfigs')) || [
-        { className: "៧ក", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 5 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 4 }] },
-        { className: "៨ក", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 5 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 4 }] }
+        { className: "៧A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] },
+        { className: "៨A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] }
     ];
 
-    // 🟢 ទិន្នន័យបញ្ជីគ្រូទាំងអស់ និងការគ្រីសយកមុខវិជ្ជា (ជំហានទី ២)
+    /*
+      រចនាសម្ព័ន្ធ masterTeachers៖
+      {
+        id, name, gender, phone, homeroom,
+        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        session: "all" | "morning" | "afternoon",
+        assignments: ["៧A||គណិតវិទ្យា(M)"],
+        slotOverrides: {
+          "៧A||គណិតវិទ្យា(M)": { day: "Monday", slots: ["07:00 - 08:00", "08:00 - 09:00"] }
+        }
+      }
+    */
     let masterTeachers = JSON.parse(localStorage.getItem('advMasterTeachers')) || [
-        { id: "t_1", name: "", gender: "ប្រុស", phone: "", homeroom: "", assignments: [] }
+        { id: "t_1", name: "", gender: "ប្រុស", phone: "", homeroom: "", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], session: "all", assignments: [], slotOverrides: {} }
     ];
 
     let morningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00"];
@@ -497,15 +452,28 @@
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const daysKh = ["ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
 
+    function normalizeMasterTeachers() {
+        masterTeachers = masterTeachers.map(t => ({
+            id: t.id || ("t_" + Math.random().toString(36).substr(2, 6)),
+            name: t.name || "",
+            gender: t.gender || "ប្រុស",
+            phone: t.phone || "",
+            homeroom: t.homeroom || "",
+            days: Array.isArray(t.days) ? t.days : [...days],
+            session: t.session || "all",
+            assignments: Array.isArray(t.assignments) ? t.assignments : [],
+            slotOverrides: (t.slotOverrides && typeof t.slotOverrides === "object") ? t.slotOverrides : {}
+        }));
+    }
+    normalizeMasterTeachers();
+
     function getKhmerDate(offsetDays = 0 , baseDate = new Date()) {
         const targetDate = new Date(baseDate);
         targetDate.setDate(baseDate.getDate() + offsetDays);
-        const daysKh = ["អាទិត្យ", "ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
         const monthsKh = ["មករា", "កុម្ភៈ", "មីនា", "មេសា", "ឧសភា", "មិថុនា", "កក្កដា", "សីហា", "កញ្ញា", "តុលា", "វិច្ឆិកា", "ធ្នូ"];
         const numKh = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
         const toKhNum = (n) => n.toString().split('').map(x => numKh[x] || x).join('');
         return {
-            dayName: daysKh[targetDate.getDay()],
             date: toKhNum(targetDate.getDate()),
             month: monthsKh[targetDate.getMonth()],
             year: toKhNum(targetDate.getFullYear())
@@ -558,7 +526,7 @@
     }
 
     /* =========================================================================
-       🟢 មុខងារថ្មីសម្រាប់ផ្ទាំងកំណត់កម្រិតខ្ពស់ (កំណត់ថ្នាក់/មុខវិជ្ជា & គ្រូទាំងអស់)
+       🟢 មុខងារកំណត់កម្រិតខ្ពស់ (កំណត់ថ្នាក់/មុខវិជ្ជា & គ្រូទាំងអស់)
        ========================================================================= */
     function openAdvancedModal() {
         const currentSchool = document.getElementById('schoolName').value;
@@ -567,6 +535,7 @@
             document.getElementById('schoolName').focus();
             return;
         }
+        normalizeMasterTeachers();
         renderClassConfigs();
         renderTeachersMasterTable();
         document.getElementById('advancedModal').style.display = "block";
@@ -590,7 +559,6 @@
         localStorage.setItem('advMasterTeachers', JSON.stringify(masterTeachers));
     }
 
-    // --- ជំហានទី ១៖ គ្រប់គ្រងថ្នាក់ និងមុខវិជ្ជា ---
     function addClassConfig() {
         const input = document.getElementById('newClassNameInput');
         const cName = input.value.trim();
@@ -600,7 +568,7 @@
         }
         classConfigs.push({
             className: cName,
-            subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 5 }]
+            subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }]
         });
         input.value = "";
         saveAdvConfigs();
@@ -611,9 +579,11 @@
         const cName = classConfigs[cIndex].className;
         if (confirm(`តើអ្នកចង់លុបថ្នាក់ "${cName}" ចេញមែនទេ?`)) {
             classConfigs.splice(cIndex, 1);
-            // លុបការគ្រីសដែលពាក់ព័ន្ធនឹងថ្នាក់នេះចេញពីគ្រូទាំងអស់
             masterTeachers.forEach(t => {
                 t.assignments = t.assignments.filter(a => !a.startsWith(cName + "||"));
+                Object.keys(t.slotOverrides || {}).forEach(k => {
+                    if (k.startsWith(cName + "||")) delete t.slotOverrides[k];
+                });
             });
             saveAdvConfigs();
             renderClassConfigs();
@@ -639,8 +609,10 @@
         const subName = classConfigs[cIndex].subjects[sIndex].sub;
         classConfigs[cIndex].subjects.splice(sIndex, 1);
         if (subName) {
+            const key = `${cName}||${subName}`;
             masterTeachers.forEach(t => {
-                t.assignments = t.assignments.filter(a => a !== `${cName}||${subName}`);
+                t.assignments = t.assignments.filter(a => a !== key);
+                if (t.slotOverrides && t.slotOverrides[key]) delete t.slotOverrides[key];
             });
         }
         saveAdvConfigs();
@@ -655,10 +627,15 @@
         } else {
             const newSub = val.trim();
             classConfigs[cIndex].subjects[sIndex].sub = newSub;
-            // អាប់ដេត key ក្នុង masterTeachers បើមានការប្តូរឈ្មោះមុខវិជ្ជា
             if (oldSub && newSub && oldSub !== newSub) {
+                const oldKey = `${cName}||${oldSub}`;
+                const newKey = `${cName}||${newSub}`;
                 masterTeachers.forEach(t => {
-                    t.assignments = t.assignments.map(a => a === `${cName}||${oldSub}` ? `${cName}||${newSub}` : a);
+                    t.assignments = t.assignments.map(a => a === oldKey ? newKey : a);
+                    if (t.slotOverrides && t.slotOverrides[oldKey]) {
+                        t.slotOverrides[newKey] = t.slotOverrides[oldKey];
+                        delete t.slotOverrides[oldKey];
+                    }
                 });
             }
         }
@@ -675,8 +652,6 @@
         let html = "";
         classConfigs.forEach((cls, cIdx) => {
             const totalClassHours = cls.subjects.reduce((sum, item) => sum + (parseInt(item.hours) || 0), 0);
-            
-            // ជម្រើសចម្លងពីថ្នាក់ផ្សេង
             let copyOptions = `<option value="">📋 ចម្លងមុខវិជ្ជាពីថ្នាក់...</option>`;
             classConfigs.forEach((otherCls, oIdx) => {
                 if (oIdx !== cIdx) copyOptions += `<option value="${oIdx}">ថ្នាក់ ${otherCls.className}</option>`;
@@ -715,7 +690,6 @@
         container.innerHTML = html;
     }
 
-    // --- ជំហានទី ២៖ គ្រប់គ្រងឈ្មោះគ្រូទាំងអស់ និងការគ្រីសមុខវិជ្ជា ---
     function addTeacherMasterRow() {
         masterTeachers.push({
             id: "t_" + Date.now() + Math.random().toString(36).substr(2, 4),
@@ -723,7 +697,10 @@
             gender: "ប្រុស",
             phone: "",
             homeroom: "",
-            assignments: []
+            days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            session: "all",
+            assignments: [],
+            slotOverrides: {}
         });
         saveAdvConfigs();
         renderTeachersMasterTable();
@@ -737,17 +714,36 @@
     }
 
     function updateTeacherMasterField(tIndex, field, value) {
-        masterTeachers[tIndex][field] = value.trim();
+        masterTeachers[tIndex][field] = (typeof value === "string") ? value.trim() : value;
+        saveAdvConfigs();
+    }
+
+    function toggleTeacherDay(tIndex, dayVal) {
+        const t = masterTeachers[tIndex];
+        const idx = t.days.indexOf(dayVal);
+        if (idx > -1) {
+            t.days.splice(idx, 1);
+        } else {
+            t.days.push(dayVal);
+        }
+        saveAdvConfigs();
+    }
+
+    function updateTeacherSession(tIndex, sessionVal) {
+        masterTeachers[tIndex].session = sessionVal;
         saveAdvConfigs();
     }
 
     function toggleTeacherAssignment(tIndex, assignKey) {
-        const list = masterTeachers[tIndex].assignments;
+        const teacher = masterTeachers[tIndex];
+        const list = teacher.assignments;
         const pos = list.indexOf(assignKey);
         if (pos > -1) {
             list.splice(pos, 1);
+            if (teacher.slotOverrides && teacher.slotOverrides[assignKey]) {
+                delete teacher.slotOverrides[assignKey];
+            }
         } else {
-            // ពិនិត្យមើលថាតើមានគ្រូផ្សេងគ្រីសយកមុខវិជ្ជានេះនៅថ្នាក់នេះហើយឬនៅ
             const otherTeacher = masterTeachers.find((t, idx) => idx !== tIndex && t.assignments.includes(assignKey));
             if (otherTeacher) {
                 const [cName, subName] = assignKey.split("||");
@@ -756,24 +752,47 @@
                     return;
                 }
                 otherTeacher.assignments = otherTeacher.assignments.filter(a => a !== assignKey);
+                if (otherTeacher.slotOverrides && otherTeacher.slotOverrides[assignKey]) {
+                    delete otherTeacher.slotOverrides[assignKey];
+                }
             }
             list.push(assignKey);
+            if (!teacher.slotOverrides[assignKey]) {
+                const defaultDay = (teacher.days && teacher.days[0]) || "Monday";
+                teacher.slotOverrides[assignKey] = { mode: "auto", day: defaultDay, slot1: "", slot2: "" };
+            }
         }
         saveAdvConfigs();
         renderTeachersMasterTable();
     }
 
+    function updateAssignmentSlotOverride(tIndex, assignKey, field, val) {
+        const teacher = masterTeachers[tIndex];
+        if (!teacher.slotOverrides[assignKey]) {
+            teacher.slotOverrides[assignKey] = { mode: "auto", day: (teacher.days[0] || "Monday"), slot1: "", slot2: "" };
+        }
+        teacher.slotOverrides[assignKey][field] = val;
+        if (field === "mode" && val === "manual") {
+            if (!teacher.slotOverrides[assignKey].slot1 && allSlots.length > 0) {
+                teacher.slotOverrides[assignKey].slot1 = allSlots[0];
+            }
+            if (!teacher.slotOverrides[assignKey].slot2 && allSlots.length > 1) {
+                teacher.slotOverrides[assignKey].slot2 = allSlots[1];
+            }
+        }
+        saveAdvConfigs();
+    }
+
     function renderTeachersMasterTable() {
+        normalizeMasterTeachers();
         const tbody = document.getElementById('teachersMasterBody');
         
-        // បង្កើតផែនទីម៉ោងសម្រាប់ assignKey នីមួយៗ និងស្វែងរកថាអ្នកណាគ្រីសរួចហើយ
         const hourMap = {};
         const takenByMap = {};
         classConfigs.forEach(cls => {
             cls.subjects.forEach(s => {
                 if (s.sub && s.hours > 0) {
-                    const key = `${cls.className}||${s.sub}`;
-                    hourMap[key] = parseInt(s.hours) || 0;
+                    hourMap[`${cls.className}||${s.sub}`] = parseInt(s.hours) || 0;
                 }
             });
         });
@@ -786,44 +805,89 @@
 
         let html = "";
         masterTeachers.forEach((teacher, tIdx) => {
-            // គណនាម៉ោងសរុបរបស់គ្រូម្នាក់នេះ
             let totalTeacherHours = 0;
-            teacher.assignments.forEach(k => {
-                totalTeacherHours += (hourMap[k] || 0);
-            });
+            teacher.assignments.forEach(k => { totalTeacherHours += (hourMap[k] || 0); });
 
-            // បង្កើតប្រអប់គ្រីសតាមថ្នាក់នីមួយៗ
-            let checkboxesHtml = "";
+            // ជួរជ្រើសថ្ងៃ និងពេល (ព្រឹក/ល្ងាច) សម្រាប់គ្រូម្នាក់ៗ
+            let daysChecksHtml = days.map((dVal, dIdx) => {
+                const checked = teacher.days.includes(dVal) ? "checked" : "";
+                return `<label><input type="checkbox" ${checked} onchange="toggleTeacherDay(${tIdx}, '${dVal}')">${daysKh[dIdx]}</label>`;
+            }).join("");
+
+            let contentHtml = `
+                <div class="teacher-days-bar">
+                    <strong style="color:#1a5276;">📅 ថ្ងៃបង្រៀន៖</strong>
+                    ${daysChecksHtml}
+                    <span style="margin-left:auto; display:inline-flex; align-items:center; gap:4px;">
+                        <strong style="color:#1a5276;">🕒 ពេល៖</strong>
+                        <select onchange="updateTeacherSession(${tIdx}, this.value)" style="font-size:10px; padding:1px 4px;">
+                            <option value="all" ${teacher.session === 'all' ? 'selected' : ''}>ព្រឹកមុន / ល្ងាចតាមក្រោយ</option>
+                            <option value="morning" ${teacher.session === 'morning' ? 'selected' : ''}>ពេលព្រឹកតែប៉ុណ្ណោះ</option>
+                            <option value="afternoon" ${teacher.session === 'afternoon' ? 'selected' : ''}>ពេលល្ងាចតែប៉ុណ្ណោះ</option>
+                        </select>
+                    </span>
+                </div>`;
+
             if (classConfigs.length === 0) {
-                checkboxesHtml = `<span style="color:#e74c3c; font-size:10px;">សូមកំណត់ថ្នាក់ និងមុខវិជ្ជានៅជំហានទី ១ ជាមុនសិន!</span>`;
+                contentHtml += `<span style="color:#e74c3c; font-size:10px;">សូមកំណត់ថ្នាក់ និងមុខវិជ្ជានៅជំហានទី ១ ជាមុនសិន!</span>`;
             } else {
                 classConfigs.forEach(cls => {
                     const validSubs = cls.subjects.filter(s => s.sub && s.hours > 0);
                     if (validSubs.length > 0) {
-                        checkboxesHtml += `<div style="margin-bottom: 4px; padding-bottom: 3px; border-bottom: 1px dashed #e0e0e0; text-align: left;">
-                            <span style="display:inline-block; min-width: 48px; font-weight:bold; color:#1a5276; font-size:10.5px;">ថ្នាក់ ${cls.className}៖</span> `;
+                        contentHtml += `<div style="margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px dashed #e0e0e0; text-align: left;">
+                            <div style="font-weight:bold; color:#1a5276; font-size:10.5px; margin-bottom:2px;">🏫 ថ្នាក់ ${cls.className}៖</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:4px;">`;
+
                         validSubs.forEach(s => {
                             const key = `${cls.className}||${s.sub}`;
                             const isChecked = teacher.assignments.includes(key);
                             const takenInfo = takenByMap[key];
                             const isTakenByOther = takenInfo && takenInfo.index !== tIdx;
 
-                            let chipClass = "assign-chip";
+                            let boxClass = "sub-slot-box";
+                            let hdrClass = "sub-slot-header";
                             let extraTitle = "";
                             if (isChecked) {
-                                chipClass += " checked";
+                                boxClass += " checked";
+                                hdrClass += " checked";
                             } else if (isTakenByOther) {
-                                chipClass += " taken-other";
+                                boxClass += " taken-other";
+                                hdrClass += " taken-other";
                                 extraTitle = `title="បានគ្រីសដោយ៖ ${takenInfo.name}"`;
                             }
 
-                            checkboxesHtml += `
-                                <label class="${chipClass}" ${extraTitle} style="margin: 1px 2px;">
-                                    <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleTeacherAssignment(${tIdx}, '${key.replace(/'/g, "\\'")}')" style="margin:0; cursor:pointer;">
-                                    <span>${s.sub} (${s.hours}ម៉)</span>
-                                </label>`;
+                            let pickerHtml = "";
+                            if (isChecked) {
+                                const ov = teacher.slotOverrides[key] || { mode: "auto", day: teacher.days[0] || "Monday", slot1: "", slot2: "" };
+                                const dayOpts = days.map((dv, di) => `<option value="${dv}" ${ov.day === dv ? "selected" : ""}>${daysKh[di]}</option>`).join("");
+                                const slotOpts1 = `<option value="">-- ម៉ោងទី១ --</option>` + allSlots.map(sl => `<option value="${sl}" ${ov.slot1 === sl ? "selected" : ""}>${sl}</option>`).join("");
+                                const slotOpts2 = `<option value="">-- ម៉ោងទី២(បើមាន) --</option>` + allSlots.map(sl => `<option value="${sl}" ${ov.slot2 === sl ? "selected" : ""}>${sl}</option>`).join("");
+
+                                pickerHtml = `
+                                    <div class="sub-time-picker">
+                                        <select onchange="updateAssignmentSlotOverride(${tIdx}, '${key.replace(/'/g, "\\'")}', 'mode', this.value); renderTeachersMasterTable();">
+                                            <option value="auto" ${ov.mode !== "manual" ? "selected" : ""}>ស្វ័យប្រវត្តិ</option>
+                                            <option value="manual" ${ov.mode === "manual" ? "selected" : ""}>ជ្រើសម៉ោង</option>
+                                        </select>
+                                        ${ov.mode === "manual" ? `
+                                            <select onchange="updateAssignmentSlotOverride(${tIdx}, '${key.replace(/'/g, "\\'")}', 'day', this.value)">${dayOpts}</select>
+                                            <select onchange="updateAssignmentSlotOverride(${tIdx}, '${key.replace(/'/g, "\\'")}', 'slot1', this.value)">${slotOpts1}</select>
+                                            <select onchange="updateAssignmentSlotOverride(${tIdx}, '${key.replace(/'/g, "\\'")}', 'slot2', this.value)">${slotOpts2}</select>
+                                        ` : ""}
+                                    </div>`;
+                            }
+
+                            contentHtml += `
+                                <div class="${boxClass}" ${extraTitle}>
+                                    <label class="${hdrClass}">
+                                        <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleTeacherAssignment(${tIdx}, '${key.replace(/'/g, "\\'")}')" style="margin:0; cursor:pointer;">
+                                        <span>${s.sub} (${s.hours}ម៉)</span>
+                                    </label>
+                                    ${pickerHtml}
+                                </div>`;
                         });
-                        checkboxesHtml += `</div>`;
+
+                        contentHtml += `</div></div>`;
                     }
                 });
             }
@@ -839,8 +903,8 @@
                     </select>
                 </td>
                 <td><input type="text" value="${teacher.phone}" placeholder="098..." oninput="updateTeacherMasterField(${tIdx}, 'phone', this.value)" style="width: 92%; font-size: 10.5px;"></td>
-                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. ៩ក" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 90%; font-size: 10.5px; border-color: #e67e22;"></td>
-                <td style="text-align: left; background: #fff;">${checkboxesHtml}</td>
+                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. ៩A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 90%; font-size: 10.5px; border-color: #e67e22;"></td>
+                <td style="text-align: left; background: #fff;">${contentHtml}</td>
                 <td style="font-weight:bold; color:${totalTeacherHours > 0 ? '#27ae60' : '#7f8c8d'}; font-size: 11px; padding-top:8px;">${totalTeacherHours} ម៉</td>
                 <td style="padding-top:6px;"><button type="button" onclick="removeTeacherMasterRow(${tIdx})" style="background:#e74c3c; color:white; border:none; padding:2px 6px; border-radius:3px; cursor:pointer;">✕</button></td>
             </tr>`;
@@ -849,8 +913,8 @@
         tbody.innerHTML = html;
     }
 
-    // --- មុខងារចែកកាលវិភាគស្វ័យប្រវត្តិសម្រាប់គ្រូទាំងអស់ព្រមគ្នា ---
     function batchAutoDivideAllTeachers() {
+        normalizeMasterTeachers();
         const currentSchool = document.getElementById('schoolName').value;
         if (!currentSchool) {
             alert("សូមបញ្ចូល 'ឈ្មោះសាលា' ជាមុនសិន!");
@@ -858,22 +922,12 @@
         }
 
         const blockHours = parseInt(document.getElementById('advBlockHours').value) || 2;
-        const session = document.getElementById('advTimeSession').value;
         const countM = parseInt(document.getElementById('advMorningCount').value);
         const countA = parseInt(document.getElementById('advAfternoonCount').value);
 
         const customMorning = morningSlots.slice(0, countM);
         const customAfternoon = afternoonSlots.slice(0, countA);
 
-        const checkboxes = document.querySelectorAll('input[name="advDay"]:checked');
-        const selectedDays = Array.from(checkboxes).map(cb => cb.value);
-
-        if (selectedDays.length === 0) {
-            alert("សូមជ្រើសរើសថ្ងៃបង្រៀនយ៉ាងហោចណាស់ ១ ថ្ងៃ!");
-            return;
-        }
-
-        // បង្កើតផែនទីម៉ោងពី classConfigs
         const hourMap = {};
         classConfigs.forEach(cls => {
             cls.subjects.forEach(s => {
@@ -883,7 +937,6 @@
             });
         });
 
-        // ប្រមូលភារកិច្ចបង្រៀនទាំងអស់ពីគ្រូដែលបានបំពេញឈ្មោះ និងគ្រីសមុខវិជ្ជា
         let allTasks = [];
         for (let t of masterTeachers) {
             if (t.assignments.length > 0 && !t.name.trim()) {
@@ -891,6 +944,10 @@
                 return;
             }
             if (!t.name.trim() || t.assignments.length === 0) continue;
+            if (!t.days || t.days.length === 0) {
+                alert(`⚠️ សូមជ្រើសរើសថ្ងៃបង្រៀនយ៉ាងហោចណាស់ ១ ថ្ងៃសម្រាប់លោកគ្រូ/អ្នកគ្រូ ${t.name}!`);
+                return;
+            }
 
             t.assignments.forEach(key => {
                 const [cName, subName] = key.split("||");
@@ -901,6 +958,9 @@
                         gender: t.gender || "ប្រុស",
                         phone: t.phone || "",
                         homeroom: t.homeroom || "",
+                        teacherDays: [...t.days],
+                        session: t.session || "all",
+                        slotOverride: (t.slotOverrides && t.slotOverrides[key]) ? t.slotOverrides[key] : null,
                         className: cName,
                         sub: subName,
                         hours: hrs
@@ -914,34 +974,59 @@
             return;
         }
 
-        // តម្រៀបមុខវិជ្ជាដែលមានចំនួនម៉ោងច្រើនឱ្យរៀបចំមុន ដើម្បីកុំឱ្យកកស្ទះម៉ោង
-        allTasks.sort((a, b) => b.hours - a.hours);
+        // តម្រៀបឱ្យកិច្ចការដែលមានកំណត់ម៉ោងផ្ទាល់ (manual) រៀបចំមុនគេ បន្ទាប់មកម៉ោងច្រើនទៅតិច
+        allTasks.sort((a, b) => {
+            const aMan = (a.slotOverride && a.slotOverride.mode === "manual") ? 1 : 0;
+            const bMan = (b.slotOverride && b.slotOverride.mode === "manual") ? 1 : 0;
+            if (bMan !== aMan) return bMan - aMan;
+            return b.hours - a.hours;
+        });
 
         const replaceOld = document.getElementById('replaceOldScheduleCheck').checked;
         let workingEntries = replaceOld ? [] : [...entries];
         let failedTasks = [];
 
         for (let task of allTasks) {
-            let targetBlocks = [];
-            if (blockHours === 2) {
-                let rem = task.hours;
-                while (rem >= 2) { targetBlocks.push(2); rem -= 2; }
-                if (rem === 1) targetBlocks.push(1);
-            } else {
-                for (let i = 0; i < task.hours; i++) targetBlocks.push(1);
-            }
-
             let assignedRole = "គ្រូបង្រៀន";
             if (task.homeroom && task.className.toLowerCase().includes(task.homeroom.toLowerCase())) {
                 assignedRole = "គ្រូបន្ទុកថ្នាក់";
             }
 
             let chosenBlocks = [];
-            let taskFailed = false;
+            let remainingHours = task.hours;
 
+            // ១. ប្រសិនបើបានជ្រើសរើសម៉ោងជាក់លាក់ (manual)
+            if (task.slotOverride && task.slotOverride.mode === "manual" && task.slotOverride.day) {
+                const pickedSlots = [task.slotOverride.slot1, task.slotOverride.slot2].filter(Boolean);
+                const validPicked = [];
+                for (let sl of pickedSlots) {
+                    if (remainingHours <= 0) break;
+                    const tBusy = workingEntries.some(e => e.name.toLowerCase() === task.teacherName.toLowerCase() && e.day === task.slotOverride.day && e.time === sl && e.sub !== "ការិយាល័យ");
+                    const cBusy = task.sub === "ការិយាល័យ" ? false : workingEntries.some(e => e.className.toLowerCase() === task.className.toLowerCase() && e.day === task.slotOverride.day && e.time === sl && e.sub !== "ការិយាល័យ");
+                    if (!tBusy && !cBusy) {
+                        validPicked.push(sl);
+                        remainingHours--;
+                    }
+                }
+                if (validPicked.length > 0) {
+                    chosenBlocks.push({ day: task.slotOverride.day, slots: validPicked });
+                }
+            }
+
+            // ២. ចែកម៉ោងដែលនៅសល់ស្វ័យប្រវត្តិតាមថ្ងៃ និងពេលរបស់គ្រូរូបនោះ
+            let targetBlocks = [];
+            if (blockHours === 2) {
+                let rem = remainingHours;
+                while (rem >= 2) { targetBlocks.push(2); rem -= 2; }
+                if (rem === 1) targetBlocks.push(1);
+            } else {
+                for (let i = 0; i < remainingHours; i++) targetBlocks.push(1);
+            }
+
+            let taskFailed = false;
             for (let bSize of targetBlocks) {
                 let foundBlock = null;
-                let shuffledDays = [...selectedDays].sort((d1, d2) => {
+                let shuffledDays = [...task.teacherDays].sort((d1, d2) => {
                     let c1 = chosenBlocks.filter(cb => cb.day === d1).length;
                     let c2 = chosenBlocks.filter(cb => cb.day === d2).length;
                     return c1 - c2;
@@ -949,7 +1034,7 @@
 
                 const tryFindSlot = (groups, strictDifferentDay) => {
                     for (let day of shuffledDays) {
-                        if (strictDifferentDay && chosenBlocks.some(cb => cb.day === day) && selectedDays.length > chosenBlocks.length) {
+                        if (strictDifferentDay && chosenBlocks.some(cb => cb.day === day) && task.teacherDays.length > chosenBlocks.length) {
                             continue;
                         }
                         for (let group of groups) {
@@ -969,17 +1054,14 @@
                     return null;
                 };
 
-                // ១. ព្យាយាមរកពេលព្រឹកមុន (ថ្ងៃផ្សេងគ្នា)
-                if (session === 'all' || session === 'morning') {
+                if (task.session === 'all' || task.session === 'morning') {
                     foundBlock = tryFindSlot([customMorning], true);
                 }
-                // ២. បើអស់ព្រឹក រកពេលល្ងាច (ថ្ងៃផ្សេងគ្នា)
-                if (!foundBlock && (session === 'all' || session === 'afternoon')) {
+                if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
                     foundBlock = tryFindSlot([customAfternoon], true);
                 }
-                // ៣. បន្ធូរបន្ថយលក្ខខណ្ឌថ្ងៃដដែល
                 if (!foundBlock) {
-                    let fallbackGroups = session === 'all' ? [customMorning, customAfternoon] : (session === 'morning' ? [customMorning] : [customAfternoon]);
+                    let fallbackGroups = task.session === 'all' ? [customMorning, customAfternoon] : (task.session === 'morning' ? [customMorning] : [customAfternoon]);
                     foundBlock = tryFindSlot(fallbackGroups, false);
                 }
 
@@ -1019,14 +1101,14 @@
         closeAdvancedModal();
 
         if (failedTasks.length > 0) {
-            alert(`⚠️ បានចែកកាលវិភាគរួចរាល់ ប៉ុន្តែមានមុខវិជ្ជាខ្លះខ្វះម៉ោងទំនេរ៖\n- ${failedTasks.join('\n- ')}\n\nសូមពិនិត្យចំនួនម៉ោងក្នុង ១សប្តាហ៍ ឬបន្ថែមម៉ោងបង្រៀន!`);
+            alert(`⚠️ បានចែកកាលវិភាគរួចរាល់ ប៉ុន្តែមានមុខវិជ្ជាខ្លះខ្វះម៉ោងទំនេរ៖\n- ${failedTasks.join('\n- ')}\n\nសូមពិនិត្យចំនួនម៉ោង ថ្ងៃបង្រៀន ឬម៉ោងដែលបានជ្រើសរើស!`);
         } else {
             alert(`✅ ជោគជ័យ! បានចែកកាលវិភាគស្វ័យប្រវត្តិជូនគ្រូទាំងអស់ (${allTasks.length} មុខវិជ្ជា) រួចរាល់ ១០០%!`);
         }
     }
 
     /* =========================================================================
-       មុខងារដើមទាំងអស់របស់ប្រព័ន្ធ (រក្សាទុកដដែល)
+       មុខងារដើមទាំងអស់របស់ប្រព័ន្ធ
        ========================================================================= */
     function autoDivideHours() {
         const currentSchool = document.getElementById('schoolName').value;
@@ -1035,7 +1117,6 @@
             document.getElementById('schoolName').focus();
             return;
         }
-
         const name = document.getElementById('teacherName').value.trim();
         const gender = document.getElementById('genderSelect').value;
         const phone = document.getElementById('phoneInput').value.trim();
@@ -1045,9 +1126,9 @@
         const hours = parseInt(document.getElementById('hoursInput').value) || 0;
         const blockHours = parseInt(document.getElementById('blockHours').value) || 1;
 
-        if (!name) { alert("សូមបញ្ចូលឈ្មោះគ្រូជាមុនសិន!"); document.getElementById('teacherName').focus(); return; }
-        if (!cName) { alert("សូមបញ្ចូលថ្នាក់ជាមុនសិន!"); document.getElementById('classInput').focus(); return; }
-        if (!hours || hours < 1) { alert("សូមបញ្ចូលចំនួនម៉ោងយ៉ាងតិច 1 ម៉ោង!"); document.getElementById('hoursInput').focus(); return; }
+        if (!name) { alert("សូមបញ្ចូលឈ្មោះគ្រូជាមុនសិន!"); return; }
+        if (!cName) { alert("សូមបញ្ចូលថ្នាក់ជាមុនសិន!"); return; }
+        if (!hours || hours < 1) { alert("សូមបញ្ចូលចំនួនម៉ោងយ៉ាងតិច 1 ម៉ោង!"); return; }
 
         let targetBlocks = [];
         if (blockHours === 2) {
@@ -1141,7 +1222,6 @@
         const currentSchool = document.getElementById('schoolName').value;
         if (!currentSchool) {
             alert("សូមមេត្តាជ្រើសរើស 'ឈ្មោះសាលា' ជាមុនសិន ទើបអាចបន្ថែមទិន្នន័យបាន!");
-            document.getElementById('schoolName').focus();
             return;
         }
         const id = document.getElementById('editId').value;
@@ -1205,14 +1285,11 @@
         const outer = document.getElementById('master-schedule-outer');
         const schName = document.getElementById('schoolName').value;
         const sYear = document.getElementById('schoolYear').value ? ` ឆ្នាំសិក្សា ${document.getElementById('schoolYear').value}` : "";
-        
         const filteredEntries = entries.filter(e => (e.role.includes("គ្រូ") || e.role === "") && e.sub !== "ទីចាត់ការ/រដ្ឋបាល(Office)" && e.sub !== "ការិយាល័យ"); 
         const uniqueClasses = [...new Set(entries.map(e => e.className))].sort();
-        
         const teacherNumberMap = {};
         const uniqueTeacherNames = [...new Set(entries.map(e => e.name).filter(Boolean))];
         uniqueTeacherNames.forEach((teacherName, index) => { teacherNumberMap[teacherName] = index + 1; });
-
         if (uniqueClasses.length === 0) { outer.innerHTML = ""; return; }
 
         let html = `<div class="master-container">
@@ -1224,134 +1301,60 @@
                 </div>
             </div>
             <div class="master-title" style="margin-bottom:10px;">កាលវិភាគរួមគ្រប់ថ្នាក់ (Master Schedule)${sYear}</div>
-            <table class="master-table">
-                <thead>
-                    <tr style="background:#34495e; color:white;">
-                        <th style="width:30px;">ថ្នាក់</th>
-                        <th style="width:30px;">ព័ត៌មាន</th>
-                        <th colspan="${allSlots.length * 3}">កាលវិភាគប្រចាំសប្តាហ៍</th>
-                    </tr>
-                </thead>
-                <tbody>`;
+            <table class="master-table"><thead><tr style="background:#34495e; color:white;"><th style="width:30px;">ថ្នាក់</th><th style="width:30px;">ព័ត៌មាន</th><th colspan="${allSlots.length * 3}">កាលវិភាគប្រចាំសប្តាហ៍</th></tr></thead><tbody>`;
 
         const teacherStats = {};
 
         uniqueClasses.forEach(cName => {
             let weeklyTotal = 0;
-
-            html += `<tr>
-                <td rowspan="6" class="vertical-text" style="font-weight:bold; background:#f2f4f4; border-bottom:4px solid #2c3e50; text-align:center;">${cName}</td>
-                <td style="background:#d5dbdb; font-size:9px; font-weight:bold; border-right: 2px solid #FF0000; text-align:center;">ថ្ងៃ</td>`;
-            daysKh.slice(0, 3).forEach(d => {
-                html += `<td colspan="${allSlots.length}" style="background:#d5dbdb; font-size:9px; font-weight:bold; text-align:center; border-left:1px solid #fff; border-right: 2px solid #FF0000;">ថ្ងៃ${d}</td>`;
-            });
-            html += `</tr>`;
-
-            html += `<tr><td style="background:#ebf5fb; font-size:8px; font-weight:bold; text-align:center;">ម៉ោង</td>`;
-            days.slice(0, 3).forEach(() => {
-                allSlots.forEach(t => {
-                    html += `<th style="font-size:6px; background:#5d6d7e; color:white; border:0.1px solid #eee;">${t.split(' ')[0]}</th>`;
-                });
-            });
-            html += `</tr>`;
-
-            html += `<tr><td style="background:#fdfefe; font-size:8px; text-align:center;">ម.វិជ្ជា</td>`;
+            html += `<tr><td rowspan="6" class="vertical-text" style="font-weight:bold; background:#f2f4f4; border-bottom:4px solid #2c3e50; text-align:center;">${cName}</td><td style="background:#d5dbdb; font-size:9px; font-weight:bold; border-right: 2px solid #FF0000; text-align:center;">ថ្ងៃ</td>`;
+            daysKh.slice(0, 3).forEach(d => { html += `<td colspan="${allSlots.length}" style="background:#d5dbdb; font-size:9px; font-weight:bold; text-align:center; border-left:1px solid #fff; border-right: 2px solid #FF0000;">ថ្ងៃ${d}</td>`; });
+            html += `</tr><tr><td style="background:#ebf5fb; font-size:8px; font-weight:bold; text-align:center;">ម៉ោង</td>`;
+            days.slice(0, 3).forEach(() => { allSlots.forEach(t => { html += `<th style="font-size:6px; background:#5d6d7e; color:white; border:0.1px solid #eee;">${t.split(' ')[0]}</th>`; }); });
+            html += `</tr><tr><td style="background:#fdfefe; font-size:8px; text-align:center;">ម.វិជ្ជា</td>`;
             days.slice(0, 3).forEach(day => {
                 allSlots.forEach(slot => {
                     const match = filteredEntries.find(e => e.className === cName && e.day === day && e.time === slot);
                     if (match) {
                         const teacherNo = teacherNumberMap[match.name] || "";
-                        html += `<td style="text-align:center;">
-                            <div style="position:relative; padding-bottom:0.1px;">
-                                ${match.sub}
-                                <span style="position:absolute; right:0.2px; bottom:0; font-size:8px; line-height:1; color:#FF0000;">${teacherNo}</span>
-                            </div>
-                        </td>`;
+                        html += `<td style="text-align:center;"><div style="position:relative; padding-bottom:0.1px;">${match.sub}<span style="position:absolute; right:0.2px; bottom:0; font-size:8px; line-height:1; color:#FF0000;">${teacherNo}</span></div></td>`;
                         weeklyTotal++;
-                    } else {
-                        html += `<td></td>`;
-                    }
+                    } else html += `<td></td>`;
                 });
             });
-            html += `</tr>`;
-
-            html += `<tr><td style="background:#d5dbdb; font-size:9px; font-weight:bold; border-right: 2px solid #FF0000; text-align:center;">ថ្ងៃ</td>`;
-            daysKh.slice(3, 6).forEach(d => {
-                html += `<td colspan="${allSlots.length}" style="background:#d5dbdb; font-size:9px; font-weight:bold; text-align:center; border-left:1px solid #fff; border-right: 2px solid #FF0000;">ថ្ងៃ${d}</td>`;
-            });
-            html += `</tr>`;
-
-            html += `<tr><td style="background:#ebf5fb; font-size:8px; font-weight:bold; text-align:center;">ម៉ោង</td>`;
-            days.slice(3, 6).forEach(() => {
-                allSlots.forEach(t => {
-                    html += `<th style="font-size:6px; background:#5d6d7e; color:white; border:0.1px solid #eee;">${t.split(' ')[0]}</th>`;
-                });
-            });
-            html += `</tr>`;
-
-            html += `<tr><td style="background:#fdfefe; font-size:8px; text-align:center; border-bottom:4px solid #2c3e50;">ម.វិជ្ជា</td>`;
+            html += `</tr><tr><td style="background:#d5dbdb; font-size:9px; font-weight:bold; border-right: 2px solid #FF0000; text-align:center;">ថ្ងៃ</td>`;
+            daysKh.slice(3, 6).forEach(d => { html += `<td colspan="${allSlots.length}" style="background:#d5dbdb; font-size:9px; font-weight:bold; text-align:center; border-left:1px solid #fff; border-right: 2px solid #FF0000;">ថ្ងៃ${d}</td>`; });
+            html += `</tr><tr><td style="background:#ebf5fb; font-size:8px; font-weight:bold; text-align:center;">ម៉ោង</td>`;
+            days.slice(3, 6).forEach(() => { allSlots.forEach(t => { html += `<th style="font-size:6px; background:#5d6d7e; color:white; border:0.1px solid #eee;">${t.split(' ')[0]}</th>`; }); });
+            html += `</tr><tr><td style="background:#fdfefe; font-size:8px; text-align:center; border-bottom:4px solid #2c3e50;">ម.វិជ្ជា</td>`;
             days.slice(3, 6).forEach(day => {
                 allSlots.forEach(slot => {
                     const match = filteredEntries.find(e => e.className === cName && e.day === day && e.time === slot);
                     if (match) {
                         const teacherNo = teacherNumberMap[match.name] || "";
-                        html += `<td style="text-align:center; border-bottom:4px solid #2c3e50;">
-                            <div style="position:relative; padding-bottom:0.1px;">
-                                ${match.sub}
-                                <span style="position:absolute; right:0.2px; bottom:0; font-size:8px; line-height:1; color:#FF0000;">${teacherNo}</span>
-                            </div>
-                        </td>`;
+                        html += `<td style="text-align:center; border-bottom:4px solid #2c3e50;"><div style="position:relative; padding-bottom:0.1px;">${match.sub}<span style="position:absolute; right:0.2px; bottom:0; font-size:8px; line-height:1; color:#FF0000;">${teacherNo}</span></div></td>`;
                         weeklyTotal++;
-                    } else {
-                        html += `<td style="border-bottom:4px solid #2c3e50;"></td>`;
-                    }
+                    } else html += `<td style="border-bottom:4px solid #2c3e50;"></td>`;
                 });
             });
-            html += `</tr>`;
-
-            html += `<tr style="background:#eaeded;">
-                <td colspan="${(allSlots.length * 3) + 2}" style="text-align:right; padding:5px 20px; font-weight:bold; font-size:10px; border-bottom:5px double #34495e;">
-                    សរុបម៉ោងបង្រៀនក្នុងថ្នាក់ ${cName}៖ <span style="color:red; font-size:11px;">${weeklyTotal} ម៉ោង</span>
-                </td>
-            </tr>`;
+            html += `</tr><tr style="background:#eaeded;"><td colspan="${(allSlots.length * 3) + 2}" style="text-align:right; padding:5px 20px; font-weight:bold; font-size:10px; border-bottom:5px double #34495e;">សរុបម៉ោងបង្រៀនក្នុងថ្នាក់ ${cName}៖ <span style="color:red; font-size:11px;">${weeklyTotal} ម៉ោង</span></td></tr>`;
         });
 
         html += `</tbody></table>`;
-
         entries.forEach(e => {
-            if (!teacherStats[e.name]) {
-                teacherStats[e.name] = { total: 0, gender: e.gender || "---", subDetail: {}, classes: new Set() };
-            }
+            if (!teacherStats[e.name]) teacherStats[e.name] = { total: 0, gender: e.gender || "---", subDetail: {}, classes: new Set() };
             teacherStats[e.name].total++;
             teacherStats[e.name].classes.add(e.className);
-            if (!teacherStats[e.name].subDetail[e.sub]) { teacherStats[e.name].subDetail[e.sub] = 0; }
+            if (!teacherStats[e.name].subDetail[e.sub]) teacherStats[e.name].subDetail[e.sub] = 0;
             teacherStats[e.name].subDetail[e.sub]++;
         });
 
-        html += `
-        <div class="summary-section" style="margin-top:30px;">
-            <div class="summary-header" style="background:#1a5276; color:white; padding:8px; font-weight:bold; text-align:center; border-radius:5px 5px 0 0;">
-                បញ្ជីសរុបម៉ោងបង្រៀនរបស់គ្រូ (Teacher Teaching Hours Summary)
-            </div>
-            <div class="summary-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 10px; background: #f8f9f9; border: 1px solid #ccc;">`;
-        
+        html += `<div class="summary-section" style="margin-top:30px;"><div class="summary-header" style="background:#1a5276; color:white; padding:8px; font-weight:bold; text-align:center; border-radius:5px 5px 0 0;">បញ្ជីសរុបម៉ោងបង្រៀនរបស់គ្រូ (Teacher Teaching Hours Summary)</div><div class="summary-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 10px; background: #f8f9f9; border: 1px solid #ccc;">`;
         for (let tName in teacherStats) {
             const teacherNo = teacherNumberMap[tName] ? `${teacherNumberMap[tName]}. ` : "";
-            const subListText = Object.entries(teacherStats[tName].subDetail)
-                .map(([subName, count]) => `${subName}: ${count}ម៉ោង`).join(', ');
-
-            const classHourDetails = Array.from(teacherStats[tName].classes).sort().map(cName => {
-                const hoursInClass = entries.filter(e => e.name === tName && e.className === cName).length;
-                return `${cName}(${hoursInClass}ម៉ោង)`;
-            }).join(', ');
-
-            html += `
-                <div class="summary-item" style="background:white; border:1px solid #ddd; padding:8px; border-radius:4px; box-shadow: 1px 1px 3px rgba(0,0,0,0.1);">
-                    <strong style="color:#1a5276;">${teacherNo}${tName} (${teacherStats[tName].gender})</strong><br>
-                    <span style="color:red; font-weight:bold; font-size:11px;">សរុប៖ ${teacherStats[tName].total} ម៉ោង</span><br>
-                    <span style="font-size:9px; color:#2c3e50; font-weight:bold;">ថ្នាក់៖ ${classHourDetails}</span><br>
-                    <span style="font-size:9px; color:#555; font-style:italic;">[ ${subListText} ]</span>
-                </div>`;
+            const subListText = Object.entries(teacherStats[tName].subDetail).map(([subName, count]) => `${subName}: ${count}ម៉ោង`).join(', ');
+            const classHourDetails = Array.from(teacherStats[tName].classes).sort().map(cName => `${cName}(${entries.filter(e => e.name === tName && e.className === cName).length}ម៉ោង)`).join(', ');
+            html += `<div class="summary-item" style="background:white; border:1px solid #ddd; padding:8px; border-radius:4px;"><strong style="color:#1a5276;">${teacherNo}${tName} (${teacherStats[tName].gender})</strong><br><span style="color:red; font-weight:bold; font-size:11px;">សរុប៖ ${teacherStats[tName].total} ម៉ោង</span><br><span style="font-size:9px; color:#2c3e50; font-weight:bold;">ថ្នាក់៖ ${classHourDetails}</span><br><span style="font-size:9px; color:#555; font-style:italic;">[ ${subListText} ]</span></div>`;
         }    
         html += `</div></div></div>`;
         outer.innerHTML = html;
@@ -1365,100 +1368,41 @@
         const startDayIndex = baseDate.getDay();
         const teachers = [...new Set(entries.map(e => e.name))];
         if (teachers.length === 0) return;
-        
         const dirName = document.getElementById('directorName').value || "............................";
         const chan = document.getElementById('chanDate').value || "";
         const soriya = document.getElementById('soriyaDate').value || "";
         const provName = document.getElementById('ProvinceName').value || "............................";
         const schName = document.getElementById('schoolName').value || "............................";
-
         const mCount = morningSlots.length;
         const aCount = afternoonSlots.length;
 
         days.forEach((day, index) => {
-            const targetDayInWeek = index + 1;
-            const offset = targetDayInWeek - startDayIndex;
-            const kDate = getKhmerDate(offset, baseDate);
-            
+            const kDate = getKhmerDate(index + 1 - startDayIndex, baseDate);
             const daySection = document.createElement('div');
             daySection.className = "attendance-section";
-            
-            let html = `
-                <div style="text-align: center; margin-bottom: 10px;">
-                    <div style="font-family: 'Khmer OS Muol Light'; font-size: 14px;">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                    <div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                    <div style="font-size: 10px; margin-top: -2px;">~~~~~</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
-                    <div style="text-align: left; line-height: 1.6;">
-                        <div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">ក្រសួងអប់រំយុវជន និងកីឡារាជធានី/ខេត្ដ <span style="font-family:'Khmer OS Content'">${provName}</span></div>
-                        <div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">អង្គភាព៖ <span style="font-family:'Khmer OS Content'">${schName}</span></div>
-                    </div>
-                </div>
-                <div style="text-align: center; margin-bottom: 15px;">
-                    <div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">បញ្ជីសម្រង់វត្តមានប្រចាំថ្ងៃរបស់មន្ត្រីរាជការស៊ីវិលក្នុង <span style="font-family:'Khmer OS Muol Light'">${schName}</span></div>
-                    <div style="font-family: 'Khmer OS Muol Light'; font-size: 12px; margin-top: 3px;">ថ្ងៃ${daysKh[index]} ទី..${kDate.date}..ខែ..${kDate.month}..ឆ្នាំ..${kDate.year}..</div>
-                </div>
-                <table class="attendance-table">
-                    <thead>
-                        <tr>
-                            <th rowspan="2">ល.រ</th>
-                            <th rowspan="2">នាម-គោត្តនាម</th>
-                            <th rowspan="2">ភេទ</th>
-                            <th rowspan="2">តួនាទី</th>
-                            <th colspan="${mCount}">ពេលព្រឹក</th>
-                            <th colspan="${aCount}">ពេលល្ងាច</th>
-                            <th colspan="2">អវត្តមាន</th>
-                            <th rowspan="2">ផ្សេងៗ</th>
-                        </tr>
-                        <tr>`;
-            
-            for (let i = 1; i <= mCount; i++) html += `<th class="morning-slot" style="text-align: center;">${i}</th>`;
-            for (let i = 1; i <= aCount; i++) html += `<th class="afternoon-slot" style="text-align: center;">${mCount + i}</th>`;
-
+            let html = `<div style="text-align: center; margin-bottom: 10px;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 14px;">ព្រះរាជាណាចក្រកម្ពុជា</div><div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div style="font-size: 10px; margin-top: -2px;">~~~~~</div></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px;"><div style="text-align: left; line-height: 1.6;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">ក្រសួងអប់រំយុវជន និងកីឡារាជធានី/ខេត្ដ <span style="font-family:'Khmer OS Content'">${provName}</span></div><div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">អង្គភាព៖ <span style="font-family:'Khmer OS Content'">${schName}</span></div></div></div>
+                <div style="text-align: center; margin-bottom: 15px;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">បញ្ជីសម្រង់វត្តមានប្រចាំថ្ងៃរបស់មន្ត្រីរាជការស៊ីវិលក្នុង <span style="font-family:'Khmer OS Muol Light'">${schName}</span></div><div style="font-family: 'Khmer OS Muol Light'; font-size: 12px; margin-top: 3px;">ថ្ងៃ${daysKh[index]} ទី..${kDate.date}..ខែ..${kDate.month}..ឆ្នាំ..${kDate.year}..</div></div>
+                <table class="attendance-table"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">នាម-គោត្តនាម</th><th rowspan="2">ភេទ</th><th rowspan="2">តួនាទី</th><th colspan="${mCount}">ពេលព្រឹក</th><th colspan="${aCount}">ពេលល្ងាច</th><th colspan="2">អវត្តមាន</th><th rowspan="2">ផ្សេងៗ</th></tr><tr>`;
+            for (let i = 1; i <= mCount; i++) html += `<th class="morning-slot">${i}</th>`;
+            for (let i = 1; i <= aCount; i++) html += `<th class="afternoon-slot">${mCount + i}</th>`;
             html += `<th style="width: 25px;">ច្ប</th><th style="width: 25px;">អច្ប</th></tr></thead><tbody>`;
-                    
             teachers.forEach((tName, i) => {
                 const tInfo = entries.find(e => e.name === tName) || { gender: '', role: '' };
                 const role = tInfo.role || "";
                 const isTeacher = role.includes("គ្រូ");
-                
                 html += `<tr><td>${i + 1}</td><td style="text-align:left; padding-left:5px;">${tName}</td><td>${tInfo.gender}</td><td>${role}</td>`;
-                
                 morningSlots.forEach(slot => {
                     const hasTask = entries.find(e => e.name === tName && e.day === day && e.time === slot);
-                    let slotClass = isTeacher ? (hasTask ? 'busy-slot' : 'free-slot') : 'busy-slot';
-                    html += `<td class="morning-slot ${slotClass}"></td>`;
+                    html += `<td class="morning-slot ${isTeacher ? (hasTask ? 'busy-slot' : 'free-slot') : 'busy-slot'}"></td>`;
                 });
-
                 afternoonSlots.forEach(slot => {
                     const hasTask = entries.find(e => e.name === tName && e.day === day && e.time === slot);
-                    let slotClass = isTeacher ? (hasTask ? 'busy-slot' : 'free-slot') : 'busy-slot';
-                    html += `<td class="afternoon-slot ${slotClass}"></td>`;
+                    html += `<td class="afternoon-slot ${isTeacher ? (hasTask ? 'busy-slot' : 'free-slot') : 'busy-slot'}"></td>`;
                 });
-                
                 html += `<td></td><td></td><td></td></tr>`;
             });
-            
-            html += `</tbody></table>
-                <div class="day-footer-signature" style="margin-top: 10px; display: flex; justify-content: space-between;">
-                    <div class="footer-sig-box" style="text-align: center; width: 35%;">
-                        <div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 12px;">បានឃើញ និងឯកភាព<br>នាយកសាលា</div>
-                        <div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 12px;">${dirName}</div>
-                    </div>
-                    <div style="width: 30%; text-align: left; font-size: 11px; line-height: 1.8;">
-                        -សរុបអវត្តមាន :..................នាក់<br>
-                        -មានច្បាប់ :........................នាក់<br>
-                        -ទំនេរគ្មានបៀវត្ស :..............នាក់<br>
-                        -ផ្សេងៗ :............................នាក់
-                    </div>
-                    <div class="footer-sig-box" style="text-align: center; width: 35%;">
-                        <div class="sig-date-area" style="font-size: 10px;">${chan}<br>${soriya}</div>
-                        <div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 11px; margin-top: 2px;">អ្នកធ្វើបញ្ជី</div>
-                        <div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${document.getElementById('BookkeeperName').value || "............................"}</div>
-                    </div>
-                </div>`;
-            
+            html += `</tbody></table><div class="day-footer-signature" style="margin-top: 10px; display: flex; justify-content: space-between;"><div class="footer-sig-box" style="text-align: center; width: 35%;"><div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 12px;">បានឃើញ និងឯកភាព<br>នាយកសាលា</div><div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 12px;">${dirName}</div></div><div style="width: 30%; text-align: left; font-size: 11px; line-height: 1.8;">-សរុបអវត្តមាន :..................នាក់<br>-មានច្បាប់ :........................នាក់<br>-ទំនេរគ្មានបៀវត្ស :..............នាក់<br>-ផ្សេងៗ :............................នាក់</div><div class="footer-sig-box" style="text-align: center; width: 35%;"><div class="sig-date-area" style="font-size: 10px;">${chan}<br>${soriya}</div><div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 11px; margin-top: 2px;">អ្នកធ្វើបញ្ជី</div><div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${document.getElementById('BookkeeperName').value || "............................"}</div></div></div>`;
             daySection.innerHTML = html; 
             container.appendChild(daySection);
         });
@@ -1478,12 +1422,9 @@
         uniqueClasses.forEach(cName => {
             const classEntries = filteredEntries.filter(e => e.className === cName);
             const classDiv = document.createElement('div'); classDiv.className = "class-group";
-            
             let html = `<div class="header-top"><div class="school-side"><div style="font-family:'Khmer OS Muol Light'; font-size:13px; color:var(--main-color)">${schName}</div></div><div class="nation-side"><div class="nation-title">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="nation-motto">ជាតិ សាសនា ព្រះមហាក្សត្រ</div></div></div><div class="class-title">កាលវិភាគថ្នាក់ទី៖ ${cName} ${sYear}</div><table class="matrix-table"><thead><tr><th style="width:90px;">ម៉ោង</th>`;
-            
             daysKh.forEach(d => html += `<th>${d}</th>`);
             html += `</tr></thead><tbody>`;
-
             morningSlots.forEach(slot => {
                 html += `<tr><td style="font-weight:bold; background:#f9f9f9;">${slot}</td>`;
                 days.forEach(day => {
@@ -1492,9 +1433,7 @@
                 });
                 html += `</tr>`;
             });
-
             html += `<tr><td class="afternoon-break">11:00 - 13:00</td><td colspan="6" class="afternoon-break">សម្រាក / ពេលរសៀល</td></tr>`;
-
             afternoonSlots.forEach(slot => {
                 html += `<tr><td style="font-weight:bold; background:#f9f9f9;">${slot}</td>`;
                 days.forEach(day => {
@@ -1503,24 +1442,19 @@
                 });
                 html += `</tr>`;
             });
-
             html += `</tbody></table>`;
-
             const stats = {}; let totalH = 0; 
             classEntries.forEach(e => { 
                 if(!stats[e.name]) stats[e.name] = { gender: e.gender || "", h: 0, subjects: new Set(), p: e.phone || "" }; 
                 stats[e.name].h++; totalH++; stats[e.name].subjects.add(e.sub);
             });
-
             html += `<div class="summary-section"><div class="summary-header">សេចក្តីសង្ខេបការបង្រៀនថ្នាក់ ${cName} (សរុប ${totalH} ម៉ោង)</div><div class="summary-grid">`;
             for(let t in stats) { 
                 html += `<div class="summary-item"><strong>${t} (${stats[t].gender})</strong>៖ ${stats[t].h} ម៉ោង<br><span style="font-size:9px; color:#555;">${Array.from(stats[t].subjects).join(', ')}</span><br><span class="summary-contact">📞៖ ${stats[t].p}</span></div>`; 
             }
             html += `</div></div>`;
-
             const inCharge = classEntries.find(e => e.role.includes("បន្ទុក")); const sigN = inCharge ? inCharge.name : "............................";
             html += `<div class="signature-section"><div class="sig-box"><div class="sig-title">បានឃើញ និងឯកភាព<br>នាយកសាលា</div><div class="sig-name">${dirName}</div></div><div class="sig-box"><div class="sig-date-area">${chan}<br>${soriya}</div><div class="sig-title">គ្រូបន្ទុកថ្នាក់ ${cName}</div><div class="sig-name">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${sigN}</div></div></div>`;
-            
             classDiv.innerHTML = html; 
             container.appendChild(classDiv);
         });
@@ -1561,26 +1495,18 @@
         reader.onload = function(e) {
             const data = new Uint8Array(e.target.result);
             const workbook = XLSX.read(data, { type: 'array' });
-            const firstSheetName = workbook.SheetNames[0];
-            const worksheet = workbook.Sheets[firstSheetName];
-            const jsonData = XLSX.utils.sheet_to_json(worksheet);
-
+            const jsonData = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
             if (confirm("តើអ្នកចង់បញ្ចូលទិន្នន័យចំនួន " + jsonData.length + " ជួរនេះមែនទេ?")) {
                 const newEntries = jsonData.map(item => ({
                     id: Date.now() + Math.random(),
-                    name: item["ឈ្មោះគ្រូ"] || "",
-                    gender: item["ភេទ"] || "",
-                    phone: item["ទូរស័ព្ទ"] || "",
-                    role: item["តួនាទី"] || "",
-                    day: item["ថ្ងៃ"] || "Monday",
-                    time: item["ម៉ោង"] || "07:00 - 08:00",
-                    className: item["ថ្នាក់"] || "",
-                    sub: item["មុខវិជ្ជា"] || ""
+                    name: item["ឈ្មោះគ្រូ"] || "", gender: item["ភេទ"] || "",
+                    phone: item["ទូរស័ព្ទ"] || "", role: item["តួនាទី"] || "",
+                    day: item["ថ្ងៃ"] || "Monday", time: item["ម៉ោង"] || "07:00 - 08:00",
+                    className: item["ថ្នាក់"] || "", sub: item["មុខវិជ្ជា"] || ""
                 }));
                 entries = [...entries, ...newEntries];
                 localStorage.setItem('teacherTasks', JSON.stringify(entries));
-                renderLists();
-                renderAll();
+                renderLists(); renderAll();
                 alert("បញ្ចូលទិន្នន័យជោគជ័យ!");
             }
         };
@@ -1591,8 +1517,7 @@
         if(confirm("តើអ្នកចង់លុបទិន្នន័យលោកគ្រូ/អ្នកគ្រូម្នាក់នេះមែនទេ?")) { 
             entries = entries.filter(e => e.id !== id); 
             localStorage.setItem('teacherTasks', JSON.stringify(entries)); 
-            renderLists(); 
-            renderAll(); 
+            renderLists(); renderAll(); 
         } 
     }
 
@@ -1618,8 +1543,7 @@
         if(confirm("តើអ្នកចង់លុបទិន្នន័យទាំងអស់មែនទេ?")) { 
             entries = []; 
             localStorage.removeItem('teacherTasks'); 
-            renderLists(); 
-            renderAll(); 
+            renderLists(); renderAll(); 
         } 
     }
 
@@ -1633,8 +1557,7 @@
         if (endTotalMin <= currentTotalMin) endTotalMin += 12 * 60;
 
         while (currentTotalMin < endTotalMin) {
-            let nextTotalMin = currentTotalMin + 60;
-            if (nextTotalMin > endTotalMin) nextTotalMin = endTotalMin;
+            let nextTotalMin = Math.min(currentTotalMin + 60, endTotalMin);
             let sH = String(Math.floor(currentTotalMin / 60)).padStart(2, '0');
             let sM = String(currentTotalMin % 60).padStart(2, '0');
             let eH = String(Math.floor(nextTotalMin / 60)).padStart(2, '0');
@@ -1651,10 +1574,8 @@
         const sA = document.getElementById('globalStartAfternoon').value || "13:00";
         const eA = document.getElementById('globalEndAfternoon').value || "17:00";
 
-        localStorage.setItem('gStartM', sM);
-        localStorage.setItem('gEndM', eM);
-        localStorage.setItem('gStartA', sA);
-        localStorage.setItem('gEndA', eA);
+        localStorage.setItem('gStartM', sM); localStorage.setItem('gEndM', eM);
+        localStorage.setItem('gStartA', sA); localStorage.setItem('gEndA', eA);
 
         morningSlots = generateTimeSlots(sM, eM);
         afternoonSlots = generateTimeSlots(sA, eA);
@@ -1723,52 +1644,36 @@
         if (!dropdown) return;
         const uniqueTeacherNames = [...new Set(entries.map(e => e.name).filter(Boolean))].sort();
         let html = '<option value="">-- ជ្រើសរើសឈ្មោះ ឬលេខរៀងគ្រូ --</option>';
-        uniqueTeacherNames.forEach((tName, index) => {
-            html += `<option value="${tName}">${index + 1}. ${tName}</option>`;
-        });
+        uniqueTeacherNames.forEach((tName, index) => { html += `<option value="${tName}">${index + 1}. ${tName}</option>`; });
         dropdown.innerHTML = html;
     }
 
     function openTeacherScheduleModal() {
         const tName = document.getElementById('teacherSelectDropdown').value;
-        if (!tName) {
-            alert("សូមមេត្តាជ្រើសរើសឈ្មោះ ឬលេខរៀងលោកគ្រូ/អ្នកគ្រូជាមុនសិន!");
-            return;
-        }
+        if (!tName) return alert("សូមមេត្តាជ្រើសរើសឈ្មោះ ឬលេខរៀងលោកគ្រូ/អ្នកគ្រូជាមុនសិន!");
 
         const modal = document.getElementById('teacherScheduleModal');
         const container = document.getElementById('teacherSchedulePrintArea');
-        
         const schName = document.getElementById('schoolName').value || "............................";
         const sYear = document.getElementById('schoolYear').value ? ` ឆ្នាំសិក្សា ${document.getElementById('schoolYear').value}` : "";
         const chan = document.getElementById('chanDate').value || "";
         const soriya = document.getElementById('soriyaDate').value || "";
         const dirName = document.getElementById('directorName').value || "............................";
-        
         const teacherEntries = entries.filter(e => e.name === tName);
         const tGender = teacherEntries.length > 0 ? teacherEntries[0].gender : "";
         const tPhone = teacherEntries.length > 0 ? teacherEntries[0].phone : "";
-        
         let tRole = "គ្រូបង្រៀន";
         if (teacherEntries.length > 0) {
             const homeroomTask = teacherEntries.find(e => e.role && e.role.includes("បន្ទុក"));
             tRole = homeroomTask ? homeroomTask.role : (teacherEntries[0].role || "គ្រូបង្រៀន");
         }
 
-        let html = `
-            <div class="header-top">
-                <div class="school-side"><div style="font-family:'Khmer OS Muol Light'; font-size:12px; color:var(--main-color)">${schName}</div></div>
-                <div class="nation-side">
-                    <div class="nation-title" style="font-size:11px;">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                    <div class="nation-motto" style="font-size:9px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                </div>
-            </div>
+        let html = `<div class="header-top"><div class="school-side"><div style="font-family:'Khmer OS Muol Light'; font-size:12px; color:var(--main-color)">${schName}</div></div><div class="nation-side"><div class="nation-title" style="font-size:11px;">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="nation-motto" style="font-size:9px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div></div></div>
             <div class="class-title" style="font-size:14px; margin-top:10px;">កាលវិភាគបង្រៀនផ្ទាល់ខ្លួនរបស់៖ ${tName} (${tGender}) ${sYear}</div>
             <div style="font-size: 11px; margin-bottom: 8px; text-align: center;">តួនាទី៖ <b>${tRole}</b> | លេខទូរស័ព្ទ៖ <b>${tPhone || "---"}</b> | សរុបម៉ោងបង្រៀន៖ <span style="color:red; font-weight:bold;">${teacherEntries.length} ម៉ោង</span></div>
             <table class="matrix-table"><thead><tr><th style="width:90px;">ម៉ោង</th>`;
         daysKh.forEach(d => html += `<th>${d}</th>`);
         html += `</tr></thead><tbody>`;
-
         morningSlots.forEach(slot => {
             html += `<tr><td style="font-weight:bold; background:#f9f9f9;">${slot}</td>`;
             days.forEach(day => {
@@ -1777,9 +1682,7 @@
             });
             html += `</tr>`;
         });
-
         html += `<tr><td class="afternoon-break">11:00 - 13:00</td><td colspan="6" class="afternoon-break">សម្រាក / ពេលរសៀល</td></tr>`;
-
         afternoonSlots.forEach(slot => {
             html += `<tr><td style="font-weight:bold; background:#f9f9f9;">${slot}</td>`;
             days.forEach(day => {
@@ -1788,20 +1691,7 @@
             });
             html += `</tr>`;
         });
-
-        html += `</tbody></table>
-            <div class="signature-section" style="margin-top: 20px;">
-                <div class="sig-box">
-                    <div class="sig-title">បានឃើញ និងឯកភាព<br>នាយកសាលា</div>
-                    <div class="sig-name">${dirName}</div>
-                </div>
-                <div class="sig-box">
-                    <div class="sig-date-area">${chan}<br>${soriya}</div>
-                    <div class="sig-title">ហត្ថលេខា និងឈ្មោះសាមីខ្លួន</div>
-                    <div class="sig-name">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${tName}</div>
-                </div>
-            </div>`;
-
+        html += `</tbody></table><div class="signature-section" style="margin-top: 20px;"><div class="sig-box"><div class="sig-title">បានឃើញ និងឯកភាព<br>នាយកសាលា</div><div class="sig-name">${dirName}</div></div><div class="sig-box"><div class="sig-date-area">${chan}<br>${soriya}</div><div class="sig-title">ហត្ថលេខា និងឈ្មោះសាមីខ្លួន</div><div class="sig-name">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${tName}</div></div></div>`;
         container.innerHTML = html;
         modal.style.display = "block";
     }
