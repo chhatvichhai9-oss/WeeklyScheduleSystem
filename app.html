@@ -101,7 +101,7 @@
         }
         .modal-content {
             background-color: #fefefe; margin: 1.2% auto; padding: 18px;
-            border: 1px solid #888; width: 96%; max-width: 1320px;
+            border: 1px solid #888; width: 96%; max-width: 1350px;
             border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
             font-family: 'Khmer OS Content';
         }
@@ -114,18 +114,10 @@
         .adv-panel { display: none; }
         .adv-panel.active { display: block; }
 
-        /* ស្ទីលប្រអប់មុខវិជ្ជា និងជ្រើសម៉ោងសម្រាប់គ្រូម្នាក់ៗ */
         .sub-slot-box {
-            display: inline-flex;
-            flex-direction: column;
-            gap: 2px;
-            padding: 3px 6px;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            background: #fff;
-            font-size: 10px;
-            vertical-align: top;
-            margin: 2px;
+            display: inline-flex; flex-direction: column; gap: 2px;
+            padding: 3px 6px; border: 1px solid #cbd5e1; border-radius: 5px;
+            background: #fff; font-size: 10px; vertical-align: top; margin: 2px;
         }
         .sub-slot-box.checked { background: #eafaf1; border-color: #27ae60; }
         .sub-slot-box.taken-other { background: #fadbd8; border-color: #e74c3c; opacity: 0.75; }
@@ -137,10 +129,19 @@
 
         .teacher-days-bar {
             display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
-            background: #f4f8fb; padding: 4px 6px; border-radius: 4px;
+            background: #f4f8fb; padding: 5px 7px; border-radius: 4px;
             border: 1px solid #d6eaf8; margin-bottom: 5px; font-size: 10px;
         }
         .teacher-days-bar label { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+
+        .teacher-time-range-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            background: #fff9e6; padding: 4px 8px; border-radius: 4px;
+            border: 1px dashed #f39c12; margin-bottom: 6px; font-size: 10px;
+        }
+        .teacher-time-range-bar input[type="time"] {
+            font-size: 9.5px; padding: 1px 3px; border: 1px solid #e67e22; border-radius: 3px; width: 74px;
+        }
 
         @media print {
             .sticky-header-container, button, .tab-container, .color-picker-section, .top-action-bar, .form-section { display: none !important; }
@@ -314,7 +315,7 @@
     </div>
 </div>
 
-<!-- 🟢 Modal សម្រាប់កំណត់កម្រិតខ្ពស់ -->
+<!-- Modal សម្រាប់កំណត់កម្រិតខ្ពស់ -->
 <div id="advancedModal" class="modal">
     <div class="modal-content">
         <span class="close-btn" onclick="closeAdvancedModal()">&times;</span>
@@ -329,7 +330,7 @@
         <div id="advPanel1" class="adv-panel active">
             <div style="display: flex; gap: 6px; align-items: center; background: #eef7fc; padding: 8px; border-radius: 5px; border: 1px solid #3498db; margin-bottom: 10px; flex-wrap: wrap;">
                 <strong style="font-size: 11px; color: #1a5276;">➕ បង្កើតថ្នាក់ថ្មី៖</strong>
-                <input type="text" id="newClassNameInput" placeholder="ឈ្មោះថ្នាក់ (ឧ. ៧A, ៨A, ៩A...)" style="width: 180px; font-size: 11px;">
+                <input type="text" id="newClassNameInput" placeholder="ឈ្មោះថ្នាក់ (ឧ. 7A, 8A, 9A...)" style="width: 180px; font-size: 11px;">
                 <button type="button" onclick="addClassConfig()" style="background: #27ae60; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;">+ បន្ថែមថ្នាក់</button>
                 <span style="font-size: 10.5px; color: #555; margin-left: auto;">* ទិន្នន័យថ្នាក់ និងមុខវិជ្ជានឹងត្រូវរក្សាទុកស្វ័យប្រវត្តិ</span>
             </div>
@@ -370,7 +371,7 @@
                 </div>
                 <div style="grid-column: span 2;">
                     <span style="font-size: 10.5px; color: #7d6608; font-weight: bold;">💡 ក្នុងជួរគ្រូម្នាក់ៗខាងក្រោម៖</span>
-                    <span style="font-size: 10px; color: #444;">អាចគ្រីសជ្រើស <b>ថ្ងៃ</b> និង <b>ពេលព្រឹក/ល្ងាច</b> ដាច់ដោយឡែកសម្រាប់គ្រូម្នាក់ៗបាន ហើយបន្ទាប់ពីគ្រីសមុខវិជ្ជា លោកគ្រូអាចជ្រើស <b>ថ្ងៃ និងម៉ោងជាក់លាក់</b> ផ្ទាល់បាន។</span>
+                    <span style="font-size: 10px; color: #444;">អាចជ្រើស <b>ថ្ងៃ</b>, <b>ពេលព្រឹក/ល្ងាច</b> និងកំណត់ <b>ចាប់ពីម៉ោង ... ដល់ម៉ោង ...</b> ដាច់ដោយឡែកសម្រាប់គ្រូម្នាក់ៗបាន ហើយបន្ទាប់ពីគ្រីសមុខវិជ្ជា អាចជ្រើស <b>ថ្ងៃ និងម៉ោងជាក់លាក់</b> ផ្ទាល់បាន។</span>
                 </div>
             </div>
 
@@ -388,7 +389,7 @@
                             <th style="width: 65px;">ភេទ</th>
                             <th style="width: 90px;">ទូរស័ព្ទ</th>
                             <th style="width: 75px;">បន្ទុកថ្នាក់</th>
-                            <th>កំណត់ថ្ងៃ ពេលព្រឹក/ល្ងាច គ្រីសមុខវិជ្ជា និងជ្រើសម៉ោង</th>
+                            <th>កំណត់ថ្ងៃ ពេលព្រឹក/ល្ងាច ចន្លោះម៉ោង គ្រីសមុខវិជ្ជា និងជ្រើសម៉ោង</th>
                             <th style="width: 58px;">សរុបម៉ោង</th>
                             <th style="width: 30px;">លុប</th>
                         </tr>
@@ -425,24 +426,19 @@
     let entries = JSON.parse(localStorage.getItem('teacherTasks')) || [];
     
     let classConfigs = JSON.parse(localStorage.getItem('advClassConfigs')) || [
-        { className: "៧A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] },
-        { className: "៨A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] }
+        { className: "7A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] },
+        { className: "8A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 2 }] }
     ];
 
-    /*
-      រចនាសម្ព័ន្ធ masterTeachers៖
-      {
-        id, name, gender, phone, homeroom,
-        days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        session: "all" | "morning" | "afternoon",
-        assignments: ["៧A||គណិតវិទ្យា(M)"],
-        slotOverrides: {
-          "៧A||គណិតវិទ្យា(M)": { day: "Monday", slots: ["07:00 - 08:00", "08:00 - 09:00"] }
-        }
-      }
-    */
     let masterTeachers = JSON.parse(localStorage.getItem('advMasterTeachers')) || [
-        { id: "t_1", name: "", gender: "ប្រុស", phone: "", homeroom: "", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], session: "all", assignments: [], slotOverrides: {} }
+        {
+            id: "t_1", name: "", gender: "ប្រុស", phone: "", homeroom: "",
+            days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            session: "all",
+            morningStart: "07:00", morningEnd: "11:00",
+            afternoonStart: "13:00", afternoonEnd: "17:00",
+            assignments: [], slotOverrides: {}
+        }
     ];
 
     let morningSlots = ["07:00 - 08:00", "08:00 - 09:00", "09:00 - 10:00", "10:00 - 11:00"];
@@ -453,6 +449,11 @@
     const daysKh = ["ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
 
     function normalizeMasterTeachers() {
+        const gStartM = document.getElementById('globalStartMorning')?.value || "07:00";
+        const gEndM = document.getElementById('globalEndMorning')?.value || "11:00";
+        const gStartA = document.getElementById('globalStartAfternoon')?.value || "13:00";
+        const gEndA = document.getElementById('globalEndAfternoon')?.value || "17:00";
+
         masterTeachers = masterTeachers.map(t => ({
             id: t.id || ("t_" + Math.random().toString(36).substr(2, 6)),
             name: t.name || "",
@@ -461,6 +462,10 @@
             homeroom: t.homeroom || "",
             days: Array.isArray(t.days) ? t.days : [...days],
             session: t.session || "all",
+            morningStart: t.morningStart || gStartM,
+            morningEnd: t.morningEnd || gEndM,
+            afternoonStart: t.afternoonStart || gStartA,
+            afternoonEnd: t.afternoonEnd || gEndA,
             assignments: Array.isArray(t.assignments) ? t.assignments : [],
             slotOverrides: (t.slotOverrides && typeof t.slotOverrides === "object") ? t.slotOverrides : {}
         }));
@@ -525,9 +530,6 @@
         renderAll();
     }
 
-    /* =========================================================================
-       🟢 មុខងារកំណត់កម្រិតខ្ពស់ (កំណត់ថ្នាក់/មុខវិជ្ជា & គ្រូទាំងអស់)
-       ========================================================================= */
     function openAdvancedModal() {
         const currentSchool = document.getElementById('schoolName').value;
         if (!currentSchool) {
@@ -691,6 +693,11 @@
     }
 
     function addTeacherMasterRow() {
+        const gStartM = document.getElementById('globalStartMorning')?.value || "07:00";
+        const gEndM = document.getElementById('globalEndMorning')?.value || "11:00";
+        const gStartA = document.getElementById('globalStartAfternoon')?.value || "13:00";
+        const gEndA = document.getElementById('globalEndAfternoon')?.value || "17:00";
+
         masterTeachers.push({
             id: "t_" + Date.now() + Math.random().toString(36).substr(2, 4),
             name: "",
@@ -699,6 +706,10 @@
             homeroom: "",
             days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             session: "all",
+            morningStart: gStartM,
+            morningEnd: gEndM,
+            afternoonStart: gStartA,
+            afternoonEnd: gEndA,
             assignments: [],
             slotOverrides: {}
         });
@@ -729,9 +740,12 @@
         saveAdvConfigs();
     }
 
-    function updateTeacherSession(tIndex, sessionVal) {
-        masterTeachers[tIndex].session = sessionVal;
+    function updateTeacherSessionAndRange(tIndex, field, val) {
+        masterTeachers[tIndex][field] = val;
         saveAdvConfigs();
+        if (field === "session") {
+            renderTeachersMasterTable();
+        }
     }
 
     function toggleTeacherAssignment(tIndex, assignKey) {
@@ -783,6 +797,24 @@
         saveAdvConfigs();
     }
 
+    // ជួយពិនិត្យថាតើ slot (ឧ. "07:00 - 08:00") ស្ថិតក្នុងចន្លោះម៉ោង [startStr, endStr] ឬអត់
+    function isSlotWithinTimeRange(slotStr, startStr, endStr) {
+        if (!slotStr || !startStr || !endStr) return true;
+        const parts = slotStr.split(" - ");
+        if (parts.length !== 2) return true;
+        const [sStart, sEnd] = parts;
+        const toMin = (hm) => {
+            const [h, m] = hm.trim().split(":").map(Number);
+            return (h || 0) * 60 + (m || 0);
+        };
+        const slotStartMin = toMin(sStart);
+        const slotEndMin = toMin(sEnd);
+        const rangeStartMin = toMin(startStr);
+        let rangeEndMin = toMin(endStr);
+        if (rangeEndMin <= rangeStartMin) rangeEndMin += 12 * 60;
+        return slotStartMin >= rangeStartMin && slotEndMin <= rangeEndMin;
+    }
+
     function renderTeachersMasterTable() {
         normalizeMasterTeachers();
         const tbody = document.getElementById('teachersMasterBody');
@@ -808,11 +840,25 @@
             let totalTeacherHours = 0;
             teacher.assignments.forEach(k => { totalTeacherHours += (hourMap[k] || 0); });
 
-            // ជួរជ្រើសថ្ងៃ និងពេល (ព្រឹក/ល្ងាច) សម្រាប់គ្រូម្នាក់ៗ
             let daysChecksHtml = days.map((dVal, dIdx) => {
                 const checked = teacher.days.includes(dVal) ? "checked" : "";
                 return `<label><input type="checkbox" ${checked} onchange="toggleTeacherDay(${tIdx}, '${dVal}')">${daysKh[dIdx]}</label>`;
             }).join("");
+
+            // បង្ហាញប្រអប់ជ្រើសរើសម៉ោងចាប់ពី ... ដល់ ... តាមពេលដែលគ្រូរូបនោះបានរើស
+            let timeRangeControlsHtml = "";
+            if (teacher.session === "morning" || teacher.session === "all") {
+                timeRangeControlsHtml += `
+                    <span><strong style="color:#1a5276;">🌅 ព្រឹក៖</strong>
+                    ពី <input type="time" value="${teacher.morningStart}" onchange="updateTeacherSessionAndRange(${tIdx}, 'morningStart', this.value)">
+                    ដល់ <input type="time" value="${teacher.morningEnd}" onchange="updateTeacherSessionAndRange(${tIdx}, 'morningEnd', this.value)"></span>`;
+            }
+            if (teacher.session === "afternoon" || teacher.session === "all") {
+                timeRangeControlsHtml += `
+                    <span><strong style="color:#b9770e;">🌇 ល្ងាច៖</strong>
+                    ពី <input type="time" value="${teacher.afternoonStart}" onchange="updateTeacherSessionAndRange(${tIdx}, 'afternoonStart', this.value)">
+                    ដល់ <input type="time" value="${teacher.afternoonEnd}" onchange="updateTeacherSessionAndRange(${tIdx}, 'afternoonEnd', this.value)"></span>`;
+            }
 
             let contentHtml = `
                 <div class="teacher-days-bar">
@@ -820,12 +866,16 @@
                     ${daysChecksHtml}
                     <span style="margin-left:auto; display:inline-flex; align-items:center; gap:4px;">
                         <strong style="color:#1a5276;">🕒 ពេល៖</strong>
-                        <select onchange="updateTeacherSession(${tIdx}, this.value)" style="font-size:10px; padding:1px 4px;">
+                        <select onchange="updateTeacherSessionAndRange(${tIdx}, 'session', this.value)" style="font-size:10px; padding:1px 4px;">
                             <option value="all" ${teacher.session === 'all' ? 'selected' : ''}>ព្រឹកមុន / ល្ងាចតាមក្រោយ</option>
                             <option value="morning" ${teacher.session === 'morning' ? 'selected' : ''}>ពេលព្រឹកតែប៉ុណ្ណោះ</option>
                             <option value="afternoon" ${teacher.session === 'afternoon' ? 'selected' : ''}>ពេលល្ងាចតែប៉ុណ្ណោះ</option>
                         </select>
                     </span>
+                </div>
+                <div class="teacher-time-range-bar">
+                    <strong style="color:#9c640c;">⏱️ កំណត់ម៉ោងបង្រៀន៖</strong>
+                    ${timeRangeControlsHtml}
                 </div>`;
 
             if (classConfigs.length === 0) {
@@ -903,7 +953,7 @@
                     </select>
                 </td>
                 <td><input type="text" value="${teacher.phone}" placeholder="098..." oninput="updateTeacherMasterField(${tIdx}, 'phone', this.value)" style="width: 92%; font-size: 10.5px;"></td>
-                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. ៩A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 90%; font-size: 10.5px; border-color: #e67e22;"></td>
+                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. 9A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 90%; font-size: 10.5px; border-color: #e67e22;"></td>
                 <td style="text-align: left; background: #fff;">${contentHtml}</td>
                 <td style="font-weight:bold; color:${totalTeacherHours > 0 ? '#27ae60' : '#7f8c8d'}; font-size: 11px; padding-top:8px;">${totalTeacherHours} ម៉</td>
                 <td style="padding-top:6px;"><button type="button" onclick="removeTeacherMasterRow(${tIdx})" style="background:#e74c3c; color:white; border:none; padding:2px 6px; border-radius:3px; cursor:pointer;">✕</button></td>
@@ -925,8 +975,8 @@
         const countM = parseInt(document.getElementById('advMorningCount').value);
         const countA = parseInt(document.getElementById('advAfternoonCount').value);
 
-        const customMorning = morningSlots.slice(0, countM);
-        const customAfternoon = afternoonSlots.slice(0, countA);
+        const baseMorning = morningSlots.slice(0, countM);
+        const baseAfternoon = afternoonSlots.slice(0, countA);
 
         const hourMap = {};
         classConfigs.forEach(cls => {
@@ -949,6 +999,9 @@
                 return;
             }
 
+            const tMorning = baseMorning.filter(sl => isSlotWithinTimeRange(sl, t.morningStart, t.morningEnd));
+            const tAfternoon = baseAfternoon.filter(sl => isSlotWithinTimeRange(sl, t.afternoonStart, t.afternoonEnd));
+
             t.assignments.forEach(key => {
                 const [cName, subName] = key.split("||");
                 const hrs = hourMap[key] || 0;
@@ -960,6 +1013,8 @@
                         homeroom: t.homeroom || "",
                         teacherDays: [...t.days],
                         session: t.session || "all",
+                        teacherMorning: tMorning,
+                        teacherAfternoon: tAfternoon,
                         slotOverride: (t.slotOverrides && t.slotOverrides[key]) ? t.slotOverrides[key] : null,
                         className: cName,
                         sub: subName,
@@ -974,7 +1029,6 @@
             return;
         }
 
-        // តម្រៀបឱ្យកិច្ចការដែលមានកំណត់ម៉ោងផ្ទាល់ (manual) រៀបចំមុនគេ បន្ទាប់មកម៉ោងច្រើនទៅតិច
         allTasks.sort((a, b) => {
             const aMan = (a.slotOverride && a.slotOverride.mode === "manual") ? 1 : 0;
             const bMan = (b.slotOverride && b.slotOverride.mode === "manual") ? 1 : 0;
@@ -995,7 +1049,6 @@
             let chosenBlocks = [];
             let remainingHours = task.hours;
 
-            // ១. ប្រសិនបើបានជ្រើសរើសម៉ោងជាក់លាក់ (manual)
             if (task.slotOverride && task.slotOverride.mode === "manual" && task.slotOverride.day) {
                 const pickedSlots = [task.slotOverride.slot1, task.slotOverride.slot2].filter(Boolean);
                 const validPicked = [];
@@ -1013,7 +1066,6 @@
                 }
             }
 
-            // ២. ចែកម៉ោងដែលនៅសល់ស្វ័យប្រវត្តិតាមថ្ងៃ និងពេលរបស់គ្រូរូបនោះ
             let targetBlocks = [];
             if (blockHours === 2) {
                 let rem = remainingHours;
@@ -1055,13 +1107,13 @@
                 };
 
                 if (task.session === 'all' || task.session === 'morning') {
-                    foundBlock = tryFindSlot([customMorning], true);
+                    foundBlock = tryFindSlot([task.teacherMorning], true);
                 }
                 if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
-                    foundBlock = tryFindSlot([customAfternoon], true);
+                    foundBlock = tryFindSlot([task.teacherAfternoon], true);
                 }
                 if (!foundBlock) {
-                    let fallbackGroups = task.session === 'all' ? [customMorning, customAfternoon] : (task.session === 'morning' ? [customMorning] : [customAfternoon]);
+                    let fallbackGroups = task.session === 'all' ? [task.teacherMorning, task.teacherAfternoon] : (task.session === 'morning' ? [task.teacherMorning] : [task.teacherAfternoon]);
                     foundBlock = tryFindSlot(fallbackGroups, false);
                 }
 
@@ -1101,15 +1153,12 @@
         closeAdvancedModal();
 
         if (failedTasks.length > 0) {
-            alert(`⚠️ បានចែកកាលវិភាគរួចរាល់ ប៉ុន្តែមានមុខវិជ្ជាខ្លះខ្វះម៉ោងទំនេរ៖\n- ${failedTasks.join('\n- ')}\n\nសូមពិនិត្យចំនួនម៉ោង ថ្ងៃបង្រៀន ឬម៉ោងដែលបានជ្រើសរើស!`);
+            alert(`⚠️ បានចែកកាលវិភាគរួចរាល់ ប៉ុន្តែមានមុខវិជ្ជាខ្លះខ្វះម៉ោងទំនេរក្នុងចន្លោះម៉ោងដែលបានកំណត់៖\n- ${failedTasks.join('\n- ')}\n\nសូមពិនិត្យចន្លោះម៉ោង ថ្ងៃបង្រៀន ឬចំនួនម៉ោង!`);
         } else {
             alert(`✅ ជោគជ័យ! បានចែកកាលវិភាគស្វ័យប្រវត្តិជូនគ្រូទាំងអស់ (${allTasks.length} មុខវិជ្ជា) រួចរាល់ ១០០%!`);
         }
     }
 
-    /* =========================================================================
-       មុខងារដើមទាំងអស់របស់ប្រព័ន្ធ
-       ========================================================================= */
     function autoDivideHours() {
         const currentSchool = document.getElementById('schoolName').value;
         if (!currentSchool) {
