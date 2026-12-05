@@ -118,7 +118,7 @@
         /* យ៉ាងតិច ៨ ជួរឈរសម្រាប់ជួរដាក់ថ្នាក់ក្នុងជំហានទី ១ ធំទូលាយស្មើជំហានទី ២ */
         .class-configs-grid {
             display: grid;
-            grid-template-columns: repeat(10, minmax(120px, 1fr));
+            grid-template-columns: repeat(8, minmax(155px, 1fr));
             gap: 8px;
             min-height: 380px;
             max-height: 520px;
@@ -136,17 +136,33 @@
         }
 
         .sub-slot-box {
-            display: inline-flex; flex-direction: column; gap: 2px;
-            padding: 3px 6px; border: 1px solid #cbd5e1; border-radius: 5px;
-            background: #fff; font-size: 10px; vertical-align: top; margin: 2px;
+            display: inline-flex; flex-direction: column; gap: 1px;
+            padding: 2px 4px; border: 1px solid #cbd5e1; border-radius: 4px;
+            background: #fff; font-size: 10px; vertical-align: top; margin: 1px;
+            max-width: 145px;
         }
         .sub-slot-box.checked { background: #eafaf1; border-color: #27ae60; }
         .sub-slot-box.taken-other { background: #fadbd8; border-color: #e74c3c; opacity: 0.75; }
-        .sub-slot-header { display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
+        .sub-slot-header { display: flex; align-items: center; gap: 3px; cursor: pointer; user-select: none; line-height: 1.2; }
         .sub-slot-header.checked { color: #145a32; font-weight: bold; }
         .sub-slot-header.taken-other { color: #78281f; }
-        .sub-time-picker { display: flex; gap: 2px; align-items: center; margin-top: 2px; flex-wrap: wrap; }
-        .sub-time-picker select { font-size: 9px; padding: 1px 2px; border-radius: 3px; border: 1px solid #85c1e9; background: #f8fbff; }
+        .sub-time-picker {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2px;
+            margin-top: 2px;
+        }
+        .sub-time-picker select {
+            font-size: 8px;
+            padding: 0 2px;
+            height: 16px;
+            line-height: 1.1;
+            border-radius: 3px;
+            border: 1px solid #85c1e9;
+            background: #f8fbff;
+            width: 100%;
+            min-width: 0;
+        }
 
         .teacher-days-bar {
             display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
@@ -447,8 +463,12 @@
     let entries = JSON.parse(localStorage.getItem('teacherTasks')) || [];
     
     let classConfigs = JSON.parse(localStorage.getItem('advClassConfigs')) || [
-        { className: "7A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 4 }] },
-        { className: "8A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "អង់គ្លេស(E)", hours: 4 }] }
+        { className: "7A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] },
+        { className: "8A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] },
+        { className: "9A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] },
+        { className: "10A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] },
+        { className: "11A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] },
+        { className: "12A", subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "ពលរដ្ឋ(I)", hours: 2 }, { sub: "ភូមិវិទ្យា(G)", hours: 2 }, { sub: "ប្រវត្តិវិទ្យា(H)", hours: 1 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }, { sub: "រូបវិទ្យា(P)", hours: 2 }, { sub: "គីមីវិទ្យា(C)", hours: 1 }, { sub: "ជីវវិទ្យា(B)", hours: 2 }, { sub: "ផែនដីវិទ្យា(Es)", hours: 1 }, { sub: "អង់គ្លេស(E)", hours: 2 }, { sub: "បារាំង(FR)", hours: 2 }, { sub: "គេហះ(He)", hours: 1 }, { sub: "បច្ចេកវិទ្យា(ICT)", hours: 2 }, { sub: "អប់រំសិល្បៈ(Art)", hours: 2 }, { sub: "កីឡា(Ed)", hours: 2 }, { sub: "អប់រំកាយ(PE)", hours: 2 }, { sub: "បំណិន(LS)", hours: 2 }, { sub: "រោងជាង(WS)", hours: 2 }, { sub: "កសិកម្ម(Ag)", hours: 2 }, { sub: "សេដ្ឋកិច្ច(ECO)", hours: 2 }, { sub: "សុខភាព(Hed)", hours: 2 }, { sub: "ជំនាញវិជ្ជាជីវៈ(VS)", hours: 2 }] }
     ];
 
     let masterTeachers = JSON.parse(localStorage.getItem('advMasterTeachers')) || [
@@ -591,7 +611,7 @@
         }
         classConfigs.push({
             className: cName,
-            subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 4 }]
+            subjects: [{ sub: "ភាសាខ្មែរ(K)", hours: 6 }, { sub: "គណិតវិទ្យា(M)", hours: 6 }]
         });
         input.value = "";
         saveAdvConfigs();
