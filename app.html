@@ -134,6 +134,7 @@
         @media (max-width: 560px) {
             .class-configs-grid { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
         }
+
         .sub-slot-box {
             display: inline-flex; flex-direction: column; gap: 1px;
             padding: 2px 4px; border: 1px solid #cbd5e1; border-radius: 4px;
@@ -385,7 +386,11 @@
                     <label style="font-weight: bold; font-size: 10.5px;">ទម្រង់ម៉ោងបង្រៀន (លំនាំដើម)៖</label>
                     <select id="advBlockHours" style="width: 100%; font-size: 10.5px;">
                         <option value="2" selected>២ ម៉ោងជាប់គ្នា (បើសល់ ១ ដាក់ ១)</option>
+                        <option value="2_skip">២ ម៉ោងជាប់គ្នា + មុខវិជ្ជាដូចគ្នាចន្លោះ ១ ថ្ងៃៗ</option>
+                        <option value="2_consecutive_days">២ ម៉ោងជាប់គ្នា + មុខវិជ្ជាដូចគ្នាថ្ងៃជាប់គ្នា</option>
                         <option value="1">១ ម៉ោងដាច់ដោយឡែកពីគ្នា</option>
+                        <option value="1_skip">១ ម៉ោង + មុខវិជ្ជាដូចគ្នាចន្លោះ ១ ថ្ងៃៗ</option>
+                        <option value="1_consecutive_days">១ ម៉ោង + មុខវិជ្ជាដូចគ្នាថ្ងៃជាប់គ្នា</option>
                     </select>
                 </div>
                 <div>
@@ -1023,7 +1028,11 @@
             return;
         }
 
-        const blockHours = parseInt(document.getElementById('advBlockHours').value) || 2;
+        const blockModeRaw = document.getElementById('advBlockHours').value || "2";
+        const blockHours = parseInt(blockModeRaw) || 2;
+        const daySpreadMode = blockModeRaw.includes("skip")
+            ? "skip"
+            : (blockModeRaw.includes("consecutive_days") ? "consecutive" : "normal");
         const countM = parseInt(document.getElementById('advMorningCount').value);
         const countA = parseInt(document.getElementById('advAfternoonCount').value);
 
@@ -1130,16 +1139,43 @@
             let taskFailed = false;
             for (let bSize of targetBlocks) {
                 let foundBlock = null;
+                const dayIndex = (d) => days.indexOf(d);
                 let shuffledDays = [...task.teacherDays].sort((d1, d2) => {
                     let c1 = chosenBlocks.filter(cb => cb.day === d1).length;
                     let c2 = chosenBlocks.filter(cb => cb.day === d2).length;
-                    return c1 - c2;
+                    if (c1 !== c2) return c1 - c2;
+
+                    if (chosenBlocks.length > 0) {
+                        const usedIndices = chosenBlocks.map(cb => dayIndex(cb.day));
+                        const minDist1 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d1) - u)));
+                        const minDist2 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d2) - u)));
+                        if (daySpreadMode === "skip") {
+                            // ផ្តល់អាទិភាពឱ្យថ្ងៃដែលមានគម្លាត >= 2 ថ្ងៃ (ចន្លោះ ១ ថ្ងៃ)
+                            const ok1 = minDist1 >= 2 ? 1 : 0;
+                            const ok2 = minDist2 >= 2 ? 1 : 0;
+                            if (ok1 !== ok2) return ok2 - ok1;
+                            return minDist2 - minDist1;
+                        } else if (daySpreadMode === "consecutive") {
+                            // ផ្តល់អាទិភាពឱ្យថ្ងៃដែលជាប់គ្នា (គម្លាត = 1 ថ្ងៃ)
+                            const ok1 = minDist1 === 1 ? 1 : 0;
+                            const ok2 = minDist2 === 1 ? 1 : 0;
+                            if (ok1 !== ok2) return ok2 - ok1;
+                            return minDist1 - minDist2;
+                        }
+                    }
+                    return dayIndex(d1) - dayIndex(d2);
                 });
 
-                const tryFindSlot = (groups, strictDifferentDay) => {
+                const tryFindSlot = (groups, strictDifferentDay, strictSpread) => {
                     for (let day of shuffledDays) {
                         if (strictDifferentDay && chosenBlocks.some(cb => cb.day === day) && task.teacherDays.length > chosenBlocks.length) {
                             continue;
+                        }
+                        if (strictSpread && chosenBlocks.length > 0 && !chosenBlocks.some(cb => cb.day === day)) {
+                            const usedIndices = chosenBlocks.map(cb => dayIndex(cb.day));
+                            const minDist = Math.min(...usedIndices.map(u => Math.abs(dayIndex(day) - u)));
+                            if (daySpreadMode === "skip" && minDist < 2) continue;
+                            if (daySpreadMode === "consecutive" && minDist !== 1) continue;
                         }
                         for (let group of groups) {
                             if (group.length === 0) continue;
@@ -1158,19 +1194,31 @@
                     return null;
                 };
 
+                const useStrictSpread = daySpreadMode !== "normal";
+                // ជំហានទី ១៖ រកតាមលក្ខខណ្ឌចន្លោះថ្ងៃ/ថ្ងៃជាប់គ្នា យ៉ាងតឹងរ៉ឹង
                 if (task.session === 'all' || task.session === 'morning') {
-                    foundBlock = tryFindSlot([task.teacherMorning], true);
+                    foundBlock = tryFindSlot([task.teacherMorning], true, useStrictSpread);
                 }
                 if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
-                    foundBlock = tryFindSlot([task.teacherAfternoon], true);
+                    foundBlock = tryFindSlot([task.teacherAfternoon], true, useStrictSpread);
                 }
+                // ជំហានទី ២៖ បើរកមិនឃើញតាមគម្លាតថ្ងៃតឹងរ៉ឹង រកថ្ងៃផ្សេងគ្នាធម្មតា
+                if (!foundBlock && useStrictSpread) {
+                    if (task.session === 'all' || task.session === 'morning') {
+                        foundBlock = tryFindSlot([task.teacherMorning], true, false);
+                    }
+                    if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
+                        foundBlock = tryFindSlot([task.teacherAfternoon], true, false);
+                    }
+                }
+                // ជំហានទី ៣៖ បើនៅតែខ្វះម៉ោង អនុញ្ញាតឱ្យដាក់ថ្ងៃដដែលម៉ោងផ្សេង
                 if (!foundBlock) {
                     let fallbackGroups = task.session === 'all' ? [task.teacherMorning, task.teacherAfternoon] : (task.session === 'morning' ? [task.teacherMorning] : [task.teacherAfternoon]);
-                    foundBlock = tryFindSlot(fallbackGroups, false);
+                    foundBlock = tryFindSlot(fallbackGroups, false, false);
                 }
-
                 if (foundBlock) {
                     chosenBlocks.push(foundBlock);
+                    remainingHours -= bSize;
                 } else {
                     taskFailed = true;
                     break;
