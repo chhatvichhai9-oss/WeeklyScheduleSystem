@@ -991,7 +991,21 @@
                     </select>
                 </td>
                 <td><input type="text" value="${teacher.phone}" placeholder="098..." oninput="updateTeacherMasterField(${tIdx}, 'phone', this.value)" style="width: 85%; font-size: 10.5px;"></td>
-                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. 9A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 85%; font-size: 10.5px; border-color: #e67e22;"></td>
+                <td>
+                    ${(() => {
+                        const clsNames = classConfigs.map(c => c.className).filter(Boolean);
+                        const hasCurrent = teacher.homeroom && clsNames.includes(teacher.homeroom);
+                        let opts = `<option value="">-- គ្មាន --</option>`;
+                        if (teacher.homeroom && !hasCurrent) {
+                            opts += `<option value="${teacher.homeroom}" selected>${teacher.homeroom}</option>`;
+                        }
+                        clsNames.forEach(cName => {
+                            const sel = teacher.homeroom === cName ? "selected" : "";
+                            opts += `<option value="${cName}" ${sel}>${cName}</option>`;
+                        });
+                        return `<select onchange="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 98%; font-size: 10px; padding: 4px; border-color: #e67e22;">${opts}</select>`;
+                    })()}
+                </td>
                 <td style="text-align: left; background: #fff;">${contentHtml}</td>
                 <td style="font-weight:bold; color:${totalTeacherHours > 0 ? '#27ae60' : '#7f8c8d'}; font-size: 11px; padding-top:8px;">${totalTeacherHours} ម៉</td>
                 <td style="padding-top:6px;"><button type="button" onclick="removeTeacherMasterRow(${tIdx})" style="background:#e74c3c; color:white; border:none; padding:2px 6px; border-radius:3px; cursor:pointer;">✕</button></td>
