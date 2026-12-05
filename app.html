@@ -115,26 +115,25 @@
         .adv-panel { display: none; }
         .adv-panel.active { display: block; }
 
-        /* យ៉ាងតិច ៨ ជួរឈរសម្រាប់ជួរដាក់ថ្នាក់ក្នុងជំហានទី ១ ធំទូលាយស្មើជំហានទី ២ */
+        /* យ៉ាងតិច ១០ ជួរឈរសម្រាប់ជួរដាក់ថ្នាក់ក្នុងជំហានទី ១ ធំទូលាយស្មើជំហានទី ២ */
         .class-configs-grid {
             display: grid;
-            grid-template-columns: repeat(8, minmax(155px, 1fr));
-            gap: 8px;
+            grid-template-columns: repeat(10, minmax(135px, 1fr));
+            gap: 6px;
             min-height: 380px;
             max-height: 520px;
-            overflow-y: auto;
+            overflow: auto;
             padding: 4px;
         }
         @media (max-width: 1450px) {
-            .class-configs-grid { grid-template-columns: repeat(5, minmax(160px, 1fr)); }
+            .class-configs-grid { grid-template-columns: repeat(6, minmax(135px, 1fr)); }
         }
         @media (max-width: 950px) {
-            .class-configs-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+            .class-configs-grid { grid-template-columns: repeat(3, minmax(135px, 1fr)); }
         }
         @media (max-width: 560px) {
-            .class-configs-grid { grid-template-columns: repeat(1, minmax(160px, 1fr)); }
+            .class-configs-grid { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
         }
-
         .sub-slot-box {
             display: inline-flex; flex-direction: column; gap: 1px;
             padding: 2px 4px; border: 1px solid #cbd5e1; border-radius: 4px;
