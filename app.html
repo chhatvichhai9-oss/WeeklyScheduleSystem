@@ -422,13 +422,13 @@
                     <thead style="position: sticky; top: 0; z-index: 10;">
                         <tr>
                             <th style="width: 25px;">ល.រ</th>
-                            <th style="width: 135px;">ឈ្មោះគ្រូ</th>
-                            <th style="width: 65px;">ភេទ</th>
-                            <th style="width: 90px;">ទូរស័ព្ទ</th>
-                            <th style="width: 75px;">បន្ទុកថ្នាក់</th>
+                            <th style="width: 90px;">ឈ្មោះគ្រូ</th>
+                            <th style="width: 55px;">ភេទ</th>
+                            <th style="width: 80px;">ទូរស័ព្ទ</th>
+                            <th style="width: 70px;">បន្ទុកថ្នាក់</th>
                             <th>កំណត់ថ្ងៃ ពេលព្រឹក/ល្ងាច ចន្លោះម៉ោង គ្រីសមុខវិជ្ជា និងជ្រើសម៉ោង</th>
-                            <th style="width: 58px;">សរុបម៉ោង</th>
-                            <th style="width: 30px;">លុប</th>
+                            <th style="width: 48px;">សរុបម៉ោង</th>
+                            <th style="width: 20px;">លុប</th>
                         </tr>
                     </thead>
                     <tbody id="teachersMasterBody"></tbody>
@@ -984,15 +984,15 @@
             html += `
             <tr style="vertical-align: top;">
                 <td style="font-weight:bold; padding-top:8px;">${tIdx + 1}</td>
-                <td><input type="text" value="${teacher.name}" placeholder="ឈ្មោះគ្រូ..." oninput="updateTeacherMasterField(${tIdx}, 'name', this.value)" style="width: 92%; font-size: 10.5px;"></td>
+                <td><input type="text" value="${teacher.name}" placeholder="ឈ្មោះគ្រូ..." oninput="updateTeacherMasterField(${tIdx}, 'name', this.value)" style="width: 85%; font-size: 10.5px;"></td>
                 <td>
                     <select onchange="updateTeacherMasterField(${tIdx}, 'gender', this.value)" style="width: 98%; font-size: 10.5px;">
                         <option value="ប្រុស" ${teacher.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option>
                         <option value="ស្រី" ${teacher.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option>
                     </select>
                 </td>
-                <td><input type="text" value="${teacher.phone}" placeholder="098..." oninput="updateTeacherMasterField(${tIdx}, 'phone', this.value)" style="width: 92%; font-size: 10.5px;"></td>
-                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. 9A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 90%; font-size: 10.5px; border-color: #e67e22;"></td>
+                <td><input type="text" value="${teacher.phone}" placeholder="098..." oninput="updateTeacherMasterField(${tIdx}, 'phone', this.value)" style="width: 85%; font-size: 10.5px;"></td>
+                <td><input type="text" value="${teacher.homeroom}" placeholder="ឧ. 9A" oninput="updateTeacherMasterField(${tIdx}, 'homeroom', this.value)" style="width: 85%; font-size: 10.5px; border-color: #e67e22;"></td>
                 <td style="text-align: left; background: #fff;">${contentHtml}</td>
                 <td style="font-weight:bold; color:${totalTeacherHours > 0 ? '#27ae60' : '#7f8c8d'}; font-size: 11px; padding-top:8px;">${totalTeacherHours} ម៉</td>
                 <td style="padding-top:6px;"><button type="button" onclick="removeTeacherMasterRow(${tIdx})" style="background:#e74c3c; color:white; border:none; padding:2px 6px; border-radius:3px; cursor:pointer;">✕</button></td>
