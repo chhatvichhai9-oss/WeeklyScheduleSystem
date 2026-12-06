@@ -79,6 +79,59 @@
         .attendance-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
         .attendance-table th, .attendance-table td { border: 1px solid #000; text-align: center; padding: 4px 2px; font-size: 11px; }
         .attendance-table thead th { background-color: #f2f2f2; color: #000; font-family: 'Khmer OS Muol Light'; font-size: 11px; text-align: center; }
+        .attendance-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        /* ជួរឈរដែលមានសញ្ញាធិច (✓) ក្នុងតារាងវត្តមាន */
+        .attendance-table th.att-no,
+        .attendance-table td.att-no {
+            width: 20px;
+        }
+
+        .attendance-table th.att-name,
+        .attendance-table td.att-name {
+            width: 85px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .attendance-table th.att-gender,
+        .attendance-table td.att-gender {
+            width: 25px;
+        }
+
+        .attendance-table th.att-role,
+        .attendance-table td.att-role {
+            width: 50px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .attendance-table th.morning-slot,
+        .attendance-table td.morning-slot,
+        .attendance-table th.afternoon-slot,
+        .attendance-table td.afternoon-slot {
+            width: 24px;
+        }
+
+        .attendance-table th.att-excused,
+        .attendance-table td.att-excused,
+        .attendance-table th.att-unexcused,
+        .attendance-table td.att-unexcused {
+            width: 18px;
+            font-size: 8.5px;
+            padding: 2px 0;
+        }
+        .attendance-table th.att-other,
+        .attendance-table td.att-other {
+            width: 45px;
+        }
         .free-slot { background-color: #d1d1d1 !important; } 
         .busy-slot { background-color: #ffffff !important; }
 
@@ -266,7 +319,9 @@
                 <option value="13:00 - 14:00">13:00 - 14:00</option><option value="14:00 - 15:00">14:00 - 15:00</option>
                 <option value="15:00 - 16:00">15:00 - 16:00</option><option value="16:00 - 17:00">16:00 - 17:00</option>
             </select>
-            <input type="text" id="classInput" placeholder="ថ្នាក់៖ឧ.៩ក.១២A">
+            <select id="classInput">
+                <option value="">-- ជ្រើសរើសថ្នាក់ --</option>
+            </select>
             <select id="blockHours">
                 <option value="1">១ ម៉ោងផ្សេងគ្នា</option>
                 <option value="2">២ ម៉ោងជាប់គ្នា</option>
@@ -604,6 +659,7 @@
     function saveAdvConfigs() {
         localStorage.setItem('advClassConfigs', JSON.stringify(classConfigs));
         localStorage.setItem('advMasterTeachers', JSON.stringify(masterTeachers));
+        updateClassDatalist();
     }
 
     function addClassConfig() {
@@ -842,22 +898,58 @@
         saveAdvConfigs();
     }
 
-    function isSlotWithinTimeRange(slotStr, startStr, endStr) {
-        if (!slotStr || !startStr || !endStr) return true;
-        const parts = slotStr.split(" - ");
-        if (parts.length !== 2) return true;
-        const [sStart, sEnd] = parts;
-        const toMin = (hm) => {
-            const [h, m] = hm.trim().split(":").map(Number);
-            return (h || 0) * 60 + (m || 0);
-        };
-        const slotStartMin = toMin(sStart);
-        const slotEndMin = toMin(sEnd);
-        const rangeStartMin = toMin(startStr);
-        let rangeEndMin = toMin(endStr);
-        if (rangeEndMin <= rangeStartMin) rangeEndMin += 12 * 60;
-        return slotStartMin >= rangeStartMin && slotEndMin <= rangeEndMin;
+    // ពិនិត្យថាតើតួនាទីជាគ្រូបង្រៀន ឬគ្រូបន្ទុកថ្នាក់ឬទេ
+    function isTeachingRole(roleValue = "") {
+        const r = roleValue.trim();
+        return r === "" || r.includes("គ្រូបង្រៀន") || r.includes("គ្រូបន្ទុកថ្នាក់");
     }
+
+    // ធ្វើបច្ចុប្បន្នភាពបញ្ជីថ្នាក់សម្រាប់ចុចជ្រើសរើស
+    function updateClassDatalist() {
+        const sel = document.getElementById('classInput');
+        if (!sel) return;
+        const currentVal = sel.value;
+        const fromConfig = (typeof classConfigs !== "undefined" ? classConfigs : []).map(c => c.className);
+        const fromEntries = (typeof entries !== "undefined" ? entries : []).map(e => e.className).filter(c => c && c !== "-");
+        const uniqueClasses = [...new Set([...fromConfig, ...fromEntries].filter(Boolean))].sort();
+
+        let html = `<option value="">-- ជ្រើសរើសថ្នាក់ --</option>`;
+        uniqueClasses.forEach(c => {
+            html += `<option value="${c}" ${c === currentVal ? "selected" : ""}>${c}</option>`;
+        });
+        sel.innerHTML = html;
+    }
+
+    // ពេលប្តូរតួនាទី៖ បើក្រៅពីគ្រូបង្រៀន និងគ្រូបន្ទុកថ្នាក់ -> ដាក់ម៉ោង 0:00 - 0:00 និងមិនបាច់រើសថ្នាក់
+    function handleRoleChange() {
+        const roleEl = document.getElementById('roleInput');
+        const timeEl = document.getElementById('timeSelect');
+        const classEl = document.getElementById('classInput');
+        const subEl = document.getElementById('subjectSelect');
+        if (!roleEl) return;
+
+        if (!isTeachingRole(roleEl.value)) {
+            if (timeEl) timeEl.value = "0:00 - 0:00";
+            if (classEl) {
+                classEl.value = "";
+                classEl.disabled = true;
+                classEl.placeholder = "មិនបាច់រើសថ្នាក់";
+                classEl.style.backgroundColor = "#f0f0f0";
+            }
+            if (subEl && (!subEl.value || subEl.value.trim() === "")) {
+                subEl.value = "ទីចាត់ការ/រដ្ឋបាល(Office)";
+            }
+        } else {
+            if (classEl) {
+                classEl.disabled = false;
+                classEl.placeholder = "ជ្រើស/វាយ ថ្នាក់...";
+                classEl.style.backgroundColor = "#ffffff";
+            }
+        }
+    }
+
+    document.getElementById('roleInput')?.addEventListener('input', handleRoleChange);
+    document.getElementById('roleInput')?.addEventListener('change', handleRoleChange);
 
     function renderTeachersMasterTable() {
         normalizeMasterTeachers();
@@ -1383,7 +1475,12 @@
         const cName = document.getElementById('classInput').value.trim();
         const sub = document.getElementById('subjectSelect').value;
 
-        if (!name || !cName) return alert("សូមបំពេញឈ្មោះគ្រូ និងថ្នាក់!");
+        const teachingRole = isTeachingRole(role);
+        const finalClassName = teachingRole ? cName : (cName || "-");
+        const finalTime = teachingRole ? time : "0:00 - 0:00";
+
+        if (!name) return alert("សូមបំពេញឈ្មោះគ្រូ!");
+        if (teachingRole && !cName) return alert("សូមជ្រើសរើស ឬបំពេញថ្នាក់!");
 
         if (sub !== "ទីចាត់ការ/រដ្ឋបាល(Office)" && sub !== "ការិយាល័យ") {
             const teacherConflict = entries.find(e => e.name.toLowerCase() === name.toLowerCase() && e.day === day && e.time === time && e.id != id && e.sub !== "ទីចាត់ការ/រដ្ឋបាល(Office)" && e.sub !== "ការិយាល័យ");
@@ -1413,6 +1510,7 @@
         renderMatrix(); 
         renderAttendanceTable();
         updateTeacherDropdown();
+        updateClassDatalist();
     }
 
     function renderLists() {
@@ -1515,7 +1613,26 @@
         const dateInput = document.getElementById('startDate').value; 
         const baseDate = dateInput ? new Date(dateInput) : new Date();
         const startDayIndex = baseDate.getDay();
-        const teachers = [...new Set(entries.map(e => e.name))];
+
+        // កំណត់លំដាប់អាទិភាពតួនាទី៖ ១. នាយក | ២. ទីចាត់ការ/រដ្ឋបាល | ៣. គ្រូបន្ទុកថ្នាក់ | ៤. គ្រូបង្រៀន
+        const getRoleRank = (roleStr = "") => {
+            const r = roleStr.trim();
+            if (r.includes("នាយក")) return 1;
+            if (r.includes("ទីចាត់ការ") || r.includes("រដ្ឋបាល") || r.includes("ការិយាល័យ") || r.toLowerCase().includes("office")) return 2;
+            if (r.includes("បន្ទុក")) return 3;
+            if (r.includes("គ្រូ")) return 4;
+            return 5;
+        };
+
+        const teachers = [...new Set(entries.map(e => e.name).filter(Boolean))].sort((a, b) => {
+            const infoA = entries.find(e => e.name === a) || { role: "" };
+            const infoB = entries.find(e => e.name === b) || { role: "" };
+            const rankA = getRoleRank(infoA.role);
+            const rankB = getRoleRank(infoB.role);
+            if (rankA !== rankB) return rankA - rankB;
+            return a.localeCompare(b, 'km');
+        });
+
         if (teachers.length === 0) return;
         const dirName = document.getElementById('directorName').value || "............................";
         const chan = document.getElementById('chanDate').value || "";
@@ -1532,10 +1649,19 @@
             let html = `<div style="text-align: center; margin-bottom: 10px;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 14px;">ព្រះរាជាណាចក្រកម្ពុជា</div><div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><div style="font-size: 10px; margin-top: -2px;">~~~~~</div></div>
                 <div style="display: flex; justify-content: space-between; margin-bottom: 15px;"><div style="text-align: left; line-height: 1.6;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">ក្រសួងអប់រំយុវជន និងកីឡារាជធានី/ខេត្ដ <span style="font-family:'Khmer OS Content'">${provName}</span></div><div style="font-family: 'Khmer OS Muol Light'; font-size: 11px;">អង្គភាព៖ <span style="font-family:'Khmer OS Content'">${schName}</span></div></div></div>
                 <div style="text-align: center; margin-bottom: 15px;"><div style="font-family: 'Khmer OS Muol Light'; font-size: 13px;">បញ្ជីសម្រង់វត្តមានប្រចាំថ្ងៃរបស់មន្ត្រីរាជការស៊ីវិលក្នុង <span style="font-family:'Khmer OS Muol Light'">${schName}</span></div><div style="font-family: 'Khmer OS Muol Light'; font-size: 12px; margin-top: 3px;">ថ្ងៃ${daysKh[index]} ទី..${kDate.date}..ខែ..${kDate.month}..ឆ្នាំ..${kDate.year}..</div></div>
-                <table class="attendance-table"><thead><tr><th rowspan="2">ល.រ</th><th rowspan="2">នាម-គោត្តនាម</th><th rowspan="2">ភេទ</th><th rowspan="2">តួនាទី</th><th colspan="${mCount}">ពេលព្រឹក</th><th colspan="${aCount}">ពេលល្ងាច</th><th colspan="2">អវត្តមាន</th><th rowspan="2">ផ្សេងៗ</th></tr><tr>`;
+                <table class="attendance-table"><thead><tr>
+                <th rowspan="2" class="att-no">ល.រ</th>
+                <th rowspan="2" class="att-name">នាម-គោត្តនាម</th>
+                <th rowspan="2" class="att-gender">ភេទ</th>
+                <th rowspan="2" class="att-role">តួនាទី</th>
+                <th colspan="${mCount}">ពេលព្រឹក</th>
+                <th colspan="${aCount}">ពេលល្ងាច</th>
+                <th colspan="2">អវត្តមាន</th>
+                <th rowspan="2" class="att-other">ផ្សេងៗ</th>
+            </tr><tr>`;
             for (let i = 1; i <= mCount; i++) html += `<th class="morning-slot">${i}</th>`;
             for (let i = 1; i <= aCount; i++) html += `<th class="afternoon-slot">${mCount + i}</th>`;
-            html += `<th style="width: 25px;">ច្ប</th><th style="width: 25px;">អច្ប</th></tr></thead><tbody>`;
+            html += `<th class="att-excused">ច្ប</th><th class="att-unexcused">អច្ប</th></tr></thead><tbody>`;
             teachers.forEach((tName, i) => {
                 const tInfo = entries.find(e => e.name === tName) || { gender: '', role: '' };
                 const role = tInfo.role || "";
@@ -1549,7 +1675,7 @@
                     const hasTask = entries.find(e => e.name === tName && e.day === day && e.time === slot);
                     html += `<td class="afternoon-slot ${isTeacher ? (hasTask ? 'busy-slot' : 'free-slot') : 'busy-slot'}"></td>`;
                 });
-                html += `<td></td><td></td><td></td></tr>`;
+                html += `<td class="att-excused"></td><td class="att-unexcused"></td><td class="att-other"></td></tr>`;
             });
             html += `</tbody></table><div class="day-footer-signature" style="margin-top: 10px; display: flex; justify-content: space-between;"><div class="footer-sig-box" style="text-align: center; width: 35%;"><div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 12px;">បានឃើញ និងឯកភាព<br>នាយកសាលា</div><div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 12px;">${dirName}</div></div><div style="width: 30%; text-align: left; font-size: 11px; line-height: 1.8;">-សរុបអវត្តមាន :..................នាក់<br>-មានច្បាប់ :........................នាក់<br>-ទំនេរគ្មានបៀវត្ស :..............នាក់<br>-ផ្សេងៗ :............................នាក់</div><div class="footer-sig-box" style="text-align: center; width: 35%;"><div class="sig-date-area" style="font-size: 10px;">${chan}<br>${soriya}</div><div class="sig-title" style="font-family: 'Khmer OS Muol Light'; font-size: 11px; margin-top: 2px;">អ្នកធ្វើបញ្ជី</div><div class="sig-name" style="margin-top: 40px; font-family: 'Khmer OS Muol Light'; font-size: 11px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${document.getElementById('BookkeeperName').value || "............................"}</div></div></div>`;
             daySection.innerHTML = html; 
