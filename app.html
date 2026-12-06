@@ -1111,6 +1111,22 @@
 
         tbody.innerHTML = html;
     }
+    function isSlotWithinTimeRange(slotStr, startStr, endStr) {
+        if (!slotStr || !startStr || !endStr) return true;
+        const parts = slotStr.split(" - ");
+        if (parts.length !== 2) return true;
+        const [sStart, sEnd] = parts;
+        const toMin = (hm) => {
+            const [h, m] = hm.trim().split(":").map(Number);
+            return (h || 0) * 60 + (m || 0);
+        };
+        const slotStartMin = toMin(sStart);
+        const slotEndMin = toMin(sEnd);
+        const rangeStartMin = toMin(startStr);
+        let rangeEndMin = toMin(endStr);
+        if (rangeEndMin <= rangeStartMin) rangeEndMin += 12 * 60;
+        return slotStartMin >= rangeStartMin && slotEndMin <= rangeEndMin;
+    }
 
     function batchAutoDivideAllTeachers() {
         normalizeMasterTeachers();
