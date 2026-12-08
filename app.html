@@ -107,7 +107,7 @@
 
         .attendance-table th.att-role,
         .attendance-table td.att-role {
-            width: 50px;
+            width: 55px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -1130,7 +1130,7 @@
 
     function batchAutoDivideAllTeachers() {
         normalizeMasterTeachers();
-        const currentSchool = document.getElementById('schoolName').value;
+        const currentSchool = document.getElementById('schoolName').value.trim();
         if (!currentSchool) {
             alert("សូមបញ្ចូល 'ឈ្មោះសាលា' ជាមុនសិន!");
             return;
@@ -1141,52 +1141,53 @@
         const daySpreadMode = blockModeRaw.includes("skip")
             ? "skip"
             : (blockModeRaw.includes("consecutive_days") ? "consecutive" : "normal");
+
         const countM = parseInt(document.getElementById('advMorningCount').value);
         const countA = parseInt(document.getElementById('advAfternoonCount').value);
 
-        const baseMorning = morningSlots.slice(0, countM);
-        const baseAfternoon = afternoonSlots.slice(0, countA);
+        const baseMorning = morningSlots.slice(0, isNaN(countM) ? morningSlots.length : countM);
+        const baseAfternoon = afternoonSlots.slice(0, isNaN(countA) ? afternoonSlots.length : countA);
 
         const hourMap = {};
         classConfigs.forEach(cls => {
             cls.subjects.forEach(s => {
-                if (s.sub && s.hours > 0) {
-                    hourMap[`${cls.className}||${s.sub}`] = parseInt(s.hours);
+                const subClean = (s.sub || "").trim();
+                const hrs = parseInt(s.hours) || 0;
+                if (cls.className && subClean && hrs > 0) {
+                    hourMap[`${cls.className.trim()}||${subClean}`] = hrs;
                 }
             });
         });
 
         let allTasks = [];
         for (let t of masterTeachers) {
-            if (t.assignments.length > 0 && !t.name.trim()) {
+            const cleanName = (t.name || "").trim();
+            if (t.assignments.length > 0 && !cleanName) {
                 alert("⚠️ មានជួរគ្រូដែលបានគ្រីសមុខវិជ្ជា ប៉ុន្តែមិនទាន់បញ្ចូលឈ្មោះ! សូមបំពេញឈ្មោះគ្រូឱ្យគ្រប់ជួរ។");
                 return;
             }
-            if (!t.name.trim() || t.assignments.length === 0) continue;
-            if (!t.days || t.days.length === 0) {
-                alert(`⚠️ សូមជ្រើសរើសថ្ងៃបង្រៀនយ៉ាងហោចណាស់ ១ ថ្ងៃសម្រាប់លោកគ្រូ/អ្នកគ្រូ ${t.name}!`);
-                return;
-            }
+            if (!cleanName || t.assignments.length === 0) continue;
 
+            const activeDays = (Array.isArray(t.days) && t.days.length > 0) ? [...t.days] : [...days];
             const tMorning = baseMorning.filter(sl => isSlotWithinTimeRange(sl, t.morningStart, t.morningEnd));
             const tAfternoon = baseAfternoon.filter(sl => isSlotWithinTimeRange(sl, t.afternoonStart, t.afternoonEnd));
 
             t.assignments.forEach(key => {
                 const [cName, subName] = key.split("||");
                 const hrs = hourMap[key] || 0;
-                if (hrs > 0) {
+                if (cName && subName && hrs > 0) {
                     allTasks.push({
-                        teacherName: t.name.trim(),
+                        teacherName: cleanName,
                         gender: t.gender || "ប្រុស",
-                        phone: t.phone || "",
-                        homeroom: t.homeroom || "",
-                        teacherDays: [...t.days],
+                        phone: (t.phone || "").trim(),
+                        homeroom: (t.homeroom || "").trim(),
+                        teacherDays: activeDays,
                         session: t.session || "all",
-                        teacherMorning: tMorning,
-                        teacherAfternoon: tAfternoon,
+                        teacherMorning: tMorning.length > 0 ? tMorning : baseMorning,
+                        teacherAfternoon: tAfternoon.length > 0 ? tAfternoon : baseAfternoon,
                         slotOverride: (t.slotOverrides && t.slotOverrides[key]) ? t.slotOverrides[key] : null,
-                        className: cName,
-                        sub: subName,
+                        className: cName.trim(),
+                        sub: subName.trim(),
                         hours: hrs
                     });
                 }
@@ -1198,85 +1199,98 @@
             return;
         }
 
-        allTasks.sort((a, b) => {
-            const aMan = (a.slotOverride && a.slotOverride.mode === "manual") ? 1 : 0;
-            const bMan = (b.slotOverride && b.slotOverride.mode === "manual") ? 1 : 0;
-            if (bMan !== aMan) return bMan - aMan;
-            return b.hours - a.hours;
-        });
+        const isOfficeSub = (sub) => sub === "ការិយាល័យ" || sub === "ទីចាត់ការ/រដ្ឋបាល(Office)";
 
-        const replaceOld = document.getElementById('replaceOldScheduleCheck').checked;
-        let workingEntries = replaceOld ? [] : [...entries];
-        let failedTasks = [];
+        const isSlotFree = (list, teacherName, className, sub, day, slot, ignoreId = null) => {
+            const tBusy = list.some(e =>
+                e.id !== ignoreId &&
+                (e.name || "").trim().toLowerCase() === teacherName.toLowerCase() &&
+                e.day === day &&
+                e.time === slot &&
+                !isOfficeSub(e.sub)
+            );
+            if (tBusy) return false;
+            if (isOfficeSub(sub)) return true;
 
-        for (let task of allTasks) {
-            let assignedRole = "គ្រូបង្រៀន";
-            if (task.homeroom && task.className.toLowerCase().includes(task.homeroom.toLowerCase())) {
-                assignedRole = "គ្រូបន្ទុកថ្នាក់";
-            }
+            const cBusy = list.some(e =>
+                e.id !== ignoreId &&
+                (e.className || "").trim().toLowerCase() === className.toLowerCase() &&
+                e.day === day &&
+                e.time === slot &&
+                !isOfficeSub(e.sub)
+            );
+            return !cBusy;
+        };
 
-            let chosenBlocks = [];
-            let remainingHours = task.hours;
+        // មុខងារចែកម៉ោងសម្រាប់បញ្ជី task ដែលបានតម្រៀប
+        const runAssignmentPass = (orderedTasks, initialEntries) => {
+            let working = [...initialEntries];
+            let failed = [];
+            let placedHours = 0;
 
-            if (task.slotOverride && task.slotOverride.mode === "manual" && task.slotOverride.day) {
-                const pickedSlots = [task.slotOverride.slot1, task.slotOverride.slot2].filter(Boolean);
-                const validPicked = [];
-                for (let sl of pickedSlots) {
-                    if (remainingHours <= 0) break;
-                    const tBusy = workingEntries.some(e => e.name.toLowerCase() === task.teacherName.toLowerCase() && e.day === task.slotOverride.day && e.time === sl && e.sub !== "ការិយាល័យ");
-                    const cBusy = task.sub === "ការិយាល័យ" ? false : workingEntries.some(e => e.className.toLowerCase() === task.className.toLowerCase() && e.day === task.slotOverride.day && e.time === sl && e.sub !== "ការិយាល័យ");
-                    if (!tBusy && !cBusy) {
-                        validPicked.push(sl);
-                        remainingHours--;
-                    }
+            for (let task of orderedTasks) {
+                let assignedRole = "គ្រូបង្រៀន";
+                if (task.homeroom && task.className.toLowerCase() === task.homeroom.toLowerCase()) {
+                    assignedRole = "គ្រូបន្ទុកថ្នាក់";
                 }
-                if (validPicked.length > 0) {
-                    chosenBlocks.push({ day: task.slotOverride.day, slots: validPicked });
-                }
-            }
 
-            let targetBlocks = [];
-            if (blockHours === 2) {
-                let rem = remainingHours;
-                while (rem >= 2) { targetBlocks.push(2); rem -= 2; }
-                if (rem === 1) targetBlocks.push(1);
-            } else {
-                for (let i = 0; i < remainingHours; i++) targetBlocks.push(1);
-            }
+                let chosenBlocks = [];
+                let remainingHours = task.hours;
 
-            let taskFailed = false;
-            for (let bSize of targetBlocks) {
-                let foundBlock = null;
-                const dayIndex = (d) => days.indexOf(d);
-                let shuffledDays = [...task.teacherDays].sort((d1, d2) => {
-                    let c1 = chosenBlocks.filter(cb => cb.day === d1).length;
-                    let c2 = chosenBlocks.filter(cb => cb.day === d2).length;
-                    if (c1 !== c2) return c1 - c2;
-
-                    if (chosenBlocks.length > 0) {
-                        const usedIndices = chosenBlocks.map(cb => dayIndex(cb.day));
-                        const minDist1 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d1) - u)));
-                        const minDist2 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d2) - u)));
-                        if (daySpreadMode === "skip") {
-                            // ផ្តល់អាទិភាពឱ្យថ្ងៃដែលមានគម្លាត >= 2 ថ្ងៃ (ចន្លោះ ១ ថ្ងៃ)
-                            const ok1 = minDist1 >= 2 ? 1 : 0;
-                            const ok2 = minDist2 >= 2 ? 1 : 0;
-                            if (ok1 !== ok2) return ok2 - ok1;
-                            return minDist2 - minDist1;
-                        } else if (daySpreadMode === "consecutive") {
-                            // ផ្តល់អាទិភាពឱ្យថ្ងៃដែលជាប់គ្នា (គម្លាត = 1 ថ្ងៃ)
-                            const ok1 = minDist1 === 1 ? 1 : 0;
-                            const ok2 = minDist2 === 1 ? 1 : 0;
-                            if (ok1 !== ok2) return ok2 - ok1;
-                            return minDist1 - minDist2;
+                if (task.slotOverride && task.slotOverride.mode === "manual" && task.slotOverride.day) {
+                    const pickedSlots = [task.slotOverride.slot1, task.slotOverride.slot2].filter(Boolean);
+                    const validPicked = [];
+                    for (let sl of pickedSlots) {
+                        if (remainingHours <= 0) break;
+                        if (isSlotFree(working, task.teacherName, task.className, task.sub, task.slotOverride.day, sl)) {
+                            validPicked.push(sl);
+                            remainingHours--;
                         }
                     }
-                    return dayIndex(d1) - dayIndex(d2);
-                });
+                    if (validPicked.length > 0) {
+                        chosenBlocks.push({ day: task.slotOverride.day, slots: validPicked });
+                    }
+                }
 
-                const tryFindSlot = (groups, strictDifferentDay, strictSpread) => {
-                    for (let day of shuffledDays) {
-                        if (strictDifferentDay && chosenBlocks.some(cb => cb.day === day) && task.teacherDays.length > chosenBlocks.length) {
+                let targetBlocks = [];
+                if (blockHours === 2) {
+                    let rem = remainingHours;
+                    while (rem >= 2) { targetBlocks.push(2); rem -= 2; }
+                    if (rem === 1) targetBlocks.push(1);
+                } else {
+                    for (let i = 0; i < remainingHours; i++) targetBlocks.push(1);
+                }
+
+                let taskFailed = false;
+                const dayIndex = (d) => days.indexOf(d);
+
+                const findInDayList = (dayList, groups, sizeToFind, strictDifferentDay, strictSpread) => {
+                    const sortedDays = [...dayList].sort((d1, d2) => {
+                        const c1 = chosenBlocks.filter(cb => cb.day === d1).length;
+                        const c2 = chosenBlocks.filter(cb => cb.day === d2).length;
+                        if (c1 !== c2) return c1 - c2;
+
+                        if (chosenBlocks.length > 0) {
+                            const usedIndices = chosenBlocks.map(cb => dayIndex(cb.day));
+                            const minDist1 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d1) - u)));
+                            const minDist2 = Math.min(...usedIndices.map(u => Math.abs(dayIndex(d2) - u)));
+                            if (daySpreadMode === "skip") {
+                                const ok1 = minDist1 >= 2 ? 1 : 0;
+                                const ok2 = minDist2 >= 2 ? 1 : 0;
+                                if (ok1 !== ok2) return ok2 - ok1;
+                                return minDist2 - minDist1;
+                            } else if (daySpreadMode === "consecutive") {
+                                const ok1 = minDist1 === 1 ? 1 : 0;
+                                const ok2 = minDist2 === 1 ? 1 : 0;
+                                if (ok1 !== ok2) return ok2 - ok1;
+                                return minDist1 - minDist2;
+                            }
+                        }
+                        return dayIndex(d1) - dayIndex(d2);
+                    });
+
+                    for (let day of sortedDays) {
+                        if (strictDifferentDay && chosenBlocks.some(cb => cb.day === day) && sortedDays.length > chosenBlocks.length) {
                             continue;
                         }
                         if (strictSpread && chosenBlocks.length > 0 && !chosenBlocks.some(cb => cb.day === day)) {
@@ -1286,15 +1300,14 @@
                             if (daySpreadMode === "consecutive" && minDist !== 1) continue;
                         }
                         for (let group of groups) {
-                            if (group.length === 0) continue;
-                            for (let i = 0; i <= group.length - bSize; i++) {
-                                const block = group.slice(i, i + bSize);
+                            if (!group || group.length < sizeToFind) continue;
+                            for (let i = 0; i <= group.length - sizeToFind; i++) {
+                                const block = group.slice(i, i + sizeToFind);
                                 const alreadyInDay = chosenBlocks.some(cb => cb.day === day && cb.slots.some(s => block.includes(s)));
-                                const teacherBusy = block.some(slot => workingEntries.some(e => e.name.toLowerCase() === task.teacherName.toLowerCase() && e.day === day && e.time === slot && e.sub !== "ការិយាល័យ"));
-                                const classBusy = task.sub === "ការិយាល័យ" ? false : block.some(slot => workingEntries.some(e => e.className.toLowerCase() === task.className.toLowerCase() && e.day === day && e.time === slot && e.sub !== "ការិយាល័យ"));
+                                if (alreadyInDay) continue;
 
-                                if (!alreadyInDay && !teacherBusy && !classBusy) {
-                                    return { day: day, slots: block };
+                                if (block.every(slot => isSlotFree(working, task.teacherName, task.className, task.sub, day, slot))) {
+                                    return { day, slots: block };
                                 }
                             }
                         }
@@ -1302,57 +1315,304 @@
                     return null;
                 };
 
-                const useStrictSpread = daySpreadMode !== "normal";
-                // ជំហានទី ១៖ រកតាមលក្ខខណ្ឌចន្លោះថ្ងៃ/ថ្ងៃជាប់គ្នា យ៉ាងតឹងរ៉ឹង
-                if (task.session === 'all' || task.session === 'morning') {
-                    foundBlock = tryFindSlot([task.teacherMorning], true, useStrictSpread);
-                }
-                if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
-                    foundBlock = tryFindSlot([task.teacherAfternoon], true, useStrictSpread);
-                }
-                // ជំហានទី ២៖ បើរកមិនឃើញតាមគម្លាតថ្ងៃតឹងរ៉ឹង រកថ្ងៃផ្សេងគ្នាធម្មតា
-                if (!foundBlock && useStrictSpread) {
-                    if (task.session === 'all' || task.session === 'morning') {
-                        foundBlock = tryFindSlot([task.teacherMorning], true, false);
+                for (let bSize of targetBlocks) {
+                    let foundBlock = null;
+                    const primaryGroups = task.session === "morning"
+                        ? [task.teacherMorning]
+                        : (task.session === "afternoon"
+                            ? [task.teacherAfternoon]
+                            : [task.teacherMorning, task.teacherAfternoon]);
+                    const allSessionGroups = [baseMorning, baseAfternoon];
+                    const allWeekDays = [...days];
+                    const useStrictSpread = daySpreadMode !== "normal";
+
+                    foundBlock =
+                        findInDayList(task.teacherDays, primaryGroups, bSize, true, useStrictSpread) ||
+                        (useStrictSpread ? findInDayList(task.teacherDays, primaryGroups, bSize, true, false) : null) ||
+                        findInDayList(task.teacherDays, primaryGroups, bSize, false, false) ||
+                        findInDayList(task.teacherDays, allSessionGroups, bSize, false, false);
+
+                    if (!foundBlock && bSize === 2) {
+                        foundBlock =
+                            findInDayList(task.teacherDays, allSessionGroups, 1, false, false) ||
+                            findInDayList(allWeekDays, allSessionGroups, 1, false, false);
+                        if (foundBlock) {
+                            chosenBlocks.push(foundBlock);
+                            remainingHours -= 1;
+                            if (remainingHours > 0) targetBlocks.push(1);
+                            continue;
+                        }
                     }
-                    if (!foundBlock && (task.session === 'all' || task.session === 'afternoon')) {
-                        foundBlock = tryFindSlot([task.teacherAfternoon], true, false);
+
+                    if (!foundBlock && bSize === 1) {
+                        foundBlock = findInDayList(allWeekDays, allSessionGroups, 1, false, false);
+                    }
+
+                    if (foundBlock) {
+                        chosenBlocks.push(foundBlock);
+                        remainingHours -= foundBlock.slots.length;
+                    } else {
+                        taskFailed = true;
+                        break;
                     }
                 }
-                // ជំហានទី ៣៖ បើនៅតែខ្វះម៉ោង អនុញ្ញាតឱ្យដាក់ថ្ងៃដដែលម៉ោងផ្សេង
-                if (!foundBlock) {
-                    let fallbackGroups = task.session === 'all' ? [task.teacherMorning, task.teacherAfternoon] : (task.session === 'morning' ? [task.teacherMorning] : [task.teacherAfternoon]);
-                    foundBlock = tryFindSlot(fallbackGroups, false, false);
-                }
-                if (foundBlock) {
-                    chosenBlocks.push(foundBlock);
-                    remainingHours -= bSize;
+
+                if (taskFailed || remainingHours > 0) {
+                    failed.push({ task, remainingHours });
                 } else {
-                    taskFailed = true;
-                    break;
+                    chosenBlocks.forEach(block => {
+                        block.slots.forEach((slot, idx) => {
+                            working.push({
+                                id: Date.now() + Math.random() + idx,
+                                name: task.teacherName,
+                                gender: task.gender,
+                                phone: task.phone,
+                                role: assignedRole,
+                                day: block.day,
+                                time: slot,
+                                className: task.className,
+                                sub: task.sub
+                            });
+                            placedHours++;
+                        });
+                    });
                 }
             }
 
-            if (taskFailed) {
-                failedTasks.push(`${task.teacherName} (ថ្នាក់ ${task.className} - ${task.sub} : ${task.hours}ម៉ោង)`);
-            } else {
-                chosenBlocks.forEach(block => {
-                    block.slots.forEach((slot, idx) => {
-                        workingEntries.push({
-                            id: Date.now() + Math.random() + idx,
-                            name: task.teacherName,
-                            gender: task.gender,
-                            phone: task.phone,
-                            role: assignedRole,
-                            day: block.day,
-                            time: slot,
-                            className: task.className,
-                            sub: task.sub
-                        });
-                    });
-                });
-            }
+            return { working, failed, placedHours };
+        };
+
+        // ជុំទី ១៖ ចែកមុខវិជ្ជាម៉ោងតិចមុន ដើម្បីកុំឱ្យជាប់ 1 ម៉ោងចុងក្រោយ
+        const sortSmallFirst = [...allTasks].sort((a, b) => {
+            const aMan = (a.slotOverride && a.slotOverride.mode === "manual") ? 1 : 0;
+            const bMan = (b.slotOverride && b.slotOverride.mode === "manual") ? 1 : 0;
+            if (bMan !== aMan) return bMan - aMan;
+            return a.hours - b.hours;
+        });
+
+        // ជុំទី ២៖ ចែកមុខវិជ្ជាម៉ោងច្រើនមុន (សម្រាប់ប្រៀបធៀបយកលទ្ធផលល្អបំផុត)
+        const sortLargeFirst = [...allTasks].sort((a, b) => {
+            const aMan = (a.slotOverride && a.slotOverride.mode === "manual") ? 1 : 0;
+            const bMan = (b.slotOverride && b.slotOverride.mode === "manual") ? 1 : 0;
+            if (bMan !== aMan) return bMan - aMan;
+            return b.hours - a.hours;
+        });
+
+        const replaceOld = document.getElementById('replaceOldScheduleCheck').checked;
+        const seedEntries = replaceOld ? [] : [...entries];
+
+        const pass1 = runAssignmentPass(sortSmallFirst, seedEntries);
+        const pass2 = runAssignmentPass(sortLargeFirst, seedEntries);
+
+        let bestResult = pass1.placedHours >= pass2.placedHours ? pass1 : pass2;
+
+        // ជុំទី ៣៖ ព្យាយាមចែកមុខវិជ្ជាដែលនៅសល់ម្តងទៀត (បំបែក block ជា 1 ម៉ោង)
+        if (bestResult.failed.length > 0) {
+            const retryTasks = bestResult.failed.map(item => ({
+                ...item.task,
+                hours: item.remainingHours
+            }));
+            const pass3 = runAssignmentPass(retryTasks, bestResult.working);
+            bestResult = {
+                working: pass3.working,
+                failed: pass3.failed,
+                placedHours: bestResult.placedHours + pass3.placedHours
+            };
         }
+
+        let workingEntries = bestResult.working;
+
+        // =========================================================================
+        // ជំហានត្រួតពិនិត្យ និងកែលម្អម្តងហើយម្តងទៀត (Iterative Schedule Refinement)
+        // =========================================================================
+        const getSessionEntriesForClass = (list, cName, day, sessionSlots) =>
+            list.filter(e => e.className === cName && e.day === day && sessionSlots.includes(e.time) && !isOfficeSub(e.sub));
+
+        const getSessionEntriesForTeacher = (list, tName, day, sessionSlots) =>
+            list.filter(e => e.name === tName && e.day === day && sessionSlots.includes(e.time) && !isOfficeSub(e.sub));
+
+        // ១. បង្រួមម៉ោងសិស្សឱ្យជាប់ពីលើចុះក្រោម (គ្មានចន្លោះទំនេរកណ្តាល ឬខាងលើ)
+        const compactStudentGaps = (list, sessionSlots) => {
+            const uniqueCls = [...new Set(list.filter(e => !isOfficeSub(e.sub)).map(e => e.className))];
+            days.forEach(day => {
+                uniqueCls.forEach(cName => {
+                    let changed = true;
+                    let guard = 0;
+                    while (changed && guard < 30) {
+                        changed = false;
+                        guard++;
+                        for (let i = 0; i < sessionSlots.length; i++) {
+                            const emptySlot = sessionSlots[i];
+                            const exists = list.some(e => e.className === cName && e.day === day && e.time === emptySlot && !isOfficeSub(e.sub));
+                            if (exists) continue;
+
+                            // រកម៉ោងដែលនៅខាងក្រោម emptySlot ក្នុងវេនដដែល
+                            for (let j = sessionSlots.length - 1; j > i; j--) {
+                                const laterSlot = sessionSlots[j];
+                                const candidate = list.find(e =>
+                                    e.className === cName &&
+                                    e.day === day &&
+                                    e.time === laterSlot &&
+                                    !isOfficeSub(e.sub)
+                                );
+                                if (!candidate) continue;
+
+                                // ករណីទី ១៖ គ្រូទំនេរនៅ emptySlot -> រុញចូលភ្លាម
+                                if (isSlotFree(list, candidate.name, cName, candidate.sub, day, emptySlot, candidate.id)) {
+                                    candidate.time = emptySlot;
+                                    changed = true;
+                                    break;
+                                }
+
+                                // ករណីទី ២៖ គ្រូជាប់នៅ emptySlot តែអាចដោះដូរ (Swap) ជាមួយម៉ោងផ្សេងក្នុងថ្ងៃ/វេនដដែលរបស់ថ្នាក់នេះបាន
+                                const swapPartner = list.find(other =>
+                                    other.id !== candidate.id &&
+                                    other.className === cName &&
+                                    other.day === day &&
+                                    sessionSlots.includes(other.time) &&
+                                    other.time !== emptySlot &&
+                                    !isOfficeSub(other.sub) &&
+                                    isSlotFree(list, candidate.name, cName, candidate.sub, day, other.time, other.id) &&
+                                    isSlotFree(list, other.name, cName, other.sub, day, emptySlot, candidate.id)
+                                );
+                                if (swapPartner) {
+                                    const midTime = swapPartner.time;
+                                    swapPartner.time = emptySlot;
+                                    candidate.time = midTime;
+                                    changed = true;
+                                    break;
+                                }
+                            }
+                            if (changed) break;
+                        }
+                    }
+                });
+            });
+        };
+
+        // ២. កំចាត់វេនដែលមាន "តែ ១ ម៉ោងដាច់តែឯង" របស់ថ្នាក់សិស្ស (ដូចរសៀលថ្ងៃសៅរ៍ក្នុងរូបភាព)
+        const eliminateIsolatedSingleHourSessions = (list) => {
+            const uniqueCls = [...new Set(list.filter(e => !isOfficeSub(e.sub)).map(e => e.className))];
+            const sessionList = [baseMorning, baseAfternoon].filter(g => g.length > 0);
+
+            let improved = true;
+            let loopGuard = 0;
+            while (improved && loopGuard < 25) {
+                improved = false;
+                loopGuard++;
+
+                for (let cName of uniqueCls) {
+                    for (let day of days) {
+                        for (let sess of sessionList) {
+                            const inSess = getSessionEntriesForClass(list, cName, day, sess);
+                            // រកឃើញវេនដែលមានតែ ១ ម៉ោងដាច់តែឯង
+                            if (inSess.length === 1) {
+                                const lonelyEntry = inSess[0];
+
+                                // ស្វែងរកថ្ងៃ និងវេនផ្សេងទៀតរបស់ថ្នាក់ដដែល ដែលមានម៉ោងរៀនស្រាប់ (>= 1 ម៉ោង) និងនៅសល់កៅអីទំនេរ
+                                let moved = false;
+                                for (let targetDay of days) {
+                                    for (let targetSess of sessionList) {
+                                        if (targetDay === day && targetSess === sess) continue;
+                                        const targetEntries = getSessionEntriesForClass(list, cName, targetDay, targetSess);
+                                        if (targetEntries.length === 0 || targetEntries.length >= targetSess.length) continue;
+
+                                        // ពិនិត្យកុំឱ្យមុខវិជ្ជាដូចគ្នាជាន់ថ្ងៃគ្នា បើអាចចៀសបាន
+                                        const sameSubOnTargetDay = list.some(e =>
+                                            e.className === cName &&
+                                            e.day === targetDay &&
+                                            e.sub === lonelyEntry.sub
+                                        );
+                                        if (sameSubOnTargetDay) continue;
+
+                                        for (let tSlot of targetSess) {
+                                            if (isSlotFree(list, lonelyEntry.name, cName, lonelyEntry.sub, targetDay, tSlot, lonelyEntry.id)) {
+                                                lonelyEntry.day = targetDay;
+                                                lonelyEntry.time = tSlot;
+                                                moved = true;
+                                                improved = true;
+                                                break;
+                                            }
+                                        }
+                                        if (moved) break;
+                                    }
+                                    if (moved) break;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (improved) {
+                    compactStudentGaps(list, baseMorning);
+                    compactStudentGaps(list, baseAfternoon);
+                }
+            }
+        };
+
+        // ៣. បង្រួមម៉ោងគ្រូឱ្យជាប់គ្នា និងកុំឱ្យគ្រូសល់ ១ ម៉ោងដាច់តែឯង ដោយមិនបង្កើតចន្លោះទំនេរដល់សិស្ស
+        const compactTeacherGaps = (list, sessionSlots) => {
+            const uniqueTeachers = [...new Set(list.filter(e => !isOfficeSub(e.sub)).map(e => e.name))];
+            days.forEach(day => {
+                uniqueTeachers.forEach(tName => {
+                    let changed = true;
+                    let guard = 0;
+                    while (changed && guard < 25) {
+                        changed = false;
+                        guard++;
+                        for (let i = 0; i < sessionSlots.length; i++) {
+                            const slot = sessionSlots[i];
+                            const busy = list.some(e => e.name === tName && e.day === day && e.time === slot && !isOfficeSub(e.sub));
+                            if (busy) continue;
+
+                            for (let j = i + 1; j < sessionSlots.length; j++) {
+                                const laterSlot = sessionSlots[j];
+                                const candidate = list.find(e =>
+                                    e.name === tName &&
+                                    e.day === day &&
+                                    e.time === laterSlot &&
+                                    !isOfficeSub(e.sub) &&
+                                    isSlotFree(list, tName, e.className, e.sub, day, slot, e.id)
+                                );
+                                if (!candidate) continue;
+
+                                // ពិនិត្យថា ការផ្លាស់ប្តូរនេះមិនធ្វើឱ្យថ្នាក់សិស្សមានចន្លោះទំនេរនៅកណ្តាល ឬខាងលើ
+                                const oldTime = candidate.time;
+                                candidate.time = slot;
+
+                                const classSessEntries = getSessionEntriesForClass(list, candidate.className, day, sessionSlots);
+                                const indices = classSessEntries.map(e => sessionSlots.indexOf(e.time)).sort((a, b) => a - b);
+                                const hasStudentGap = indices.some((idxVal, pos) => idxVal !== pos);
+
+                                if (hasStudentGap) {
+                                    // បើធ្វើឱ្យសិស្សមានចន្លោះទំនេរ ត្រូវត្រឡប់ក្រោយវិញភ្លាម
+                                    candidate.time = oldTime;
+                                } else {
+                                    changed = true;
+                                    break;
+                                }
+                            }
+                            if (changed) break;
+                        }
+                    }
+                });
+            });
+        };
+
+        // ដំណើរការត្រួតពិនិត្យ និងរៀបឡើងវិញ ៣ ជុំផ្ទួនៗ ដើម្បីឱ្យស្អាតទាំងសិស្ស និងគ្រូ
+        for (let refinePass = 0; refinePass < 3; refinePass++) {
+            compactStudentGaps(workingEntries, baseMorning);
+            compactStudentGaps(workingEntries, baseAfternoon);
+            eliminateIsolatedSingleHourSessions(workingEntries);
+            compactStudentGaps(workingEntries, baseMorning);
+            compactStudentGaps(workingEntries, baseAfternoon);
+            compactTeacherGaps(workingEntries, baseMorning);
+            compactTeacherGaps(workingEntries, baseAfternoon);
+        }
+
+        compactStudentGaps(workingEntries, baseMorning);
+        compactStudentGaps(workingEntries, baseAfternoon);
+        compactTeacherGaps(workingEntries, baseMorning);
+        compactTeacherGaps(workingEntries, baseAfternoon);
 
         entries = workingEntries;
         localStorage.setItem('teacherTasks', JSON.stringify(entries));
@@ -1360,10 +1620,14 @@
         renderAll();
         closeAdvancedModal();
 
-        if (failedTasks.length > 0) {
-            alert(`⚠️ បានចែកកាលវិភាគរួចរាល់ ប៉ុន្តែមានមុខវិជ្ជាខ្លះខ្វះម៉ោងទំនេរក្នុងចន្លោះម៉ោងដែលបានកំណត់៖\n- ${failedTasks.join('\n- ')}\n\nសូមពិនិត្យចន្លោះម៉ោង ថ្ងៃបង្រៀន ឬចំនួនម៉ោង!`);
+        const failedMessages = bestResult.failed.map(
+            item => `${item.task.teacherName} (ថ្នាក់ ${item.task.className} - ${item.task.sub} : សល់ ${item.remainingHours}/${item.task.hours} ម៉ោង)`
+        );
+
+        if (failedMessages.length > 0) {
+            alert(`⚠️ បានចែកកាលវិភាគចំនួន ${bestResult.placedHours} ម៉ោង ប៉ុន្តែមានមុខវិជ្ជាខ្លះនៅខ្វះម៉ោងទំនេរ៖\n- ${failedMessages.join('\n- ')}\n\n💡 ដំណោះស្រាយ៖ សូមពិនិត្យមើលថ្ងៃបង្រៀនរបស់គ្រូ ឬចំនួនម៉ោងសរុបក្នុងថ្នាក់នីមួយៗ។`);
         } else {
-            alert(`✅ ជោគជ័យ! បានចែកកាលវិភាគស្វ័យប្រវត្តិជូនគ្រូទាំងអស់ (${allTasks.length} មុខវិជ្ជា) រួចរាល់ ១០០%!`);
+            alert(`✅ ជោគជ័យ! បានចែកកាលវិភាគស្វ័យប្រវត្តិជូនគ្រូទាំងអស់ (${bestResult.placedHours} ម៉ោង) និងបង្រួមម៉ោងសិស្ស-គ្រូរួចរាល់ ១០០%!`);
         }
     }
 
