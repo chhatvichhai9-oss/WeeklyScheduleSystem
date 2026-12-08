@@ -2422,8 +2422,20 @@
             for (let i = 1; i <= aCount; i++) html += `<th class="afternoon-slot">${mCount + i}</th>`;
             html += `<th class="att-excused">ច្ប</th><th class="att-unexcused">អច្ប</th></tr></thead><tbody>`;
             teachers.forEach((tName, i) => {
-                const tInfo = entries.find(e => e.name === tName) || { gender: '', role: '' };
-                const role = tInfo.role || "";
+                const teacherRows = entries.filter(e => e.name === tName);
+                const homeroomRow = teacherRows.find(e => e.role && e.role.includes("បន្ទុក"));
+                const firstRow = teacherRows[0] || { gender: '', role: '', className: '' };
+                const tInfo = homeroomRow || firstRow;
+
+                const matchedMaster = (typeof masterTeachers !== "undefined")
+                    ? masterTeachers.find(m => (m.name || "").trim() === tName.trim())
+                    : null;
+
+                const isHomeroomByMaster = matchedMaster && matchedMaster.homeroom &&
+                    teacherRows.some(r => (r.className || "").trim().toLowerCase() === matchedMaster.homeroom.trim().toLowerCase());
+
+                const role = (homeroomRow ? homeroomRow.role : "") ||
+                    (isHomeroomByMaster ? "គ្រូបន្ទុកថ្នាក់" : (firstRow.role || ""));
                 const isTeacher = role.includes("គ្រូ");
                 html += `<tr><td>${i + 1}</td><td style="text-align:left; padding-left:5px;">${tName}</td><td>${tInfo.gender}</td><td>${role}</td>`;
                 morningSlots.forEach(slot => {
