@@ -1741,6 +1741,175 @@
             finalFailed = swapped.stillFailed;
             bestResult.placedHours += swapped.extraPlaced;
         }
+        // ព្យាយាមដោះដូរជាខ្សែ ២ តំណ (2-Step Chain Swap) សម្រាប់ម៉ោងដែលនៅសល់ចុងក្រោយ
+        const tryTwoStepChainSwapForLeftovers = (list, failedItems) => {
+            let stillFailed = [];
+            let extraPlaced = 0;
+            const allAltSlots = [...baseMorning, ...baseAfternoon];
+
+            for (let item of failedItems) {
+                const task = item.task;
+                let needed = item.remainingHours;
+                let assignedRole = (task.homeroom && task.className.toLowerCase() === task.homeroom.toLowerCase())
+                    ? "គ្រូបន្ទុកថ្នាក់"
+                    : "គ្រូបង្រៀន";
+
+                const candidateDays = [...new Set([...(task.teacherDays || []), ...(task.teacherAfternoonDays || []), ...days])];
+                const candidateSlots = task.session === "morning"
+                    ? [...new Set([...task.teacherMorning, ...baseMorning])]
+                    : (task.session === "afternoon"
+                        ? [...new Set([...task.teacherAfternoon, ...baseAfternoon])]
+                        : [...new Set([...task.teacherMorning, ...task.teacherAfternoon, ...baseMorning, ...baseAfternoon])]);
+
+                while (needed > 0) {
+                    let placedOne = false;
+
+                    for (let d of candidateDays) {
+                        for (let sl of candidateSlots) {
+                            if (!isSlotAllowedForEntry({ name: task.teacherName, className: task.className, sub: task.sub }, d, sl)) continue;
+
+                            if (isSlotFree(list, task.teacherName, task.className, task.sub, d, sl)) {
+                                list.push({
+                                    id: Date.now() + Math.random(),
+                                    name: task.teacherName,
+                                    gender: task.gender,
+                                    phone: task.phone,
+                                    role: assignedRole,
+                                    day: d,
+                                    time: sl,
+                                    className: task.className,
+                                    sub: task.sub
+                                });
+                                needed--;
+                                extraPlaced++;
+                                placedOne = true;
+                                break;
+                            }
+
+                            const blockers = list.filter(e =>
+                                !isOfficeSub(e.sub) &&
+                                e.day === d &&
+                                e.time === sl &&
+                                (
+                                    (e.name || "").trim().toLowerCase() === task.teacherName.toLowerCase() ||
+                                    (!isOfficeSub(task.sub) && (e.className || "").trim().toLowerCase() === task.className.toLowerCase())
+                                )
+                            );
+
+                            for (let blk of blockers) {
+                                const blkOrigD = blk.day, blkOrigS = blk.time;
+
+                                for (let d1 of days) {
+                                    for (let s1 of allAltSlots) {
+                                        if (d1 === d && s1 === sl) continue;
+                                        if (!isSlotAllowedForEntry(blk, d1, s1)) continue;
+
+                                        // តំណទី ១៖ បើ (d1, s1) ទំនេរសម្រាប់ blk ផ្ទាល់
+                                        const tempAfterBlk = list.filter(x => x.id !== blk.id);
+                                        if (isSlotFree(tempAfterBlk, blk.name, blk.className, blk.sub, d1, s1)) {
+                                            blk.day = d1;
+                                            blk.time = s1;
+                                            if (isSlotFree(list, task.teacherName, task.className, task.sub, d, sl)) {
+                                                list.push({
+                                                    id: Date.now() + Math.random(),
+                                                    name: task.teacherName,
+                                                    gender: task.gender,
+                                                    phone: task.phone,
+                                                    role: assignedRole,
+                                                    day: d,
+                                                    time: sl,
+                                                    className: task.className,
+                                                    sub: task.sub
+                                                });
+                                                needed--;
+                                                extraPlaced++;
+                                                placedOne = true;
+                                                break;
+                                            }
+                                            blk.day = blkOrigD;
+                                            blk.time = blkOrigS;
+                                            continue;
+                                        }
+
+                                        // តំណទី ២៖ បើ (d1, s1) មាន occ1 កំពុងកាន់ -> ព្យាយាមផ្លាស់ occ1 ទៅ (d2, s2)
+                                        const occ1 = list.find(o =>
+                                            o.id !== blk.id &&
+                                            !isOfficeSub(o.sub) &&
+                                            o.day === d1 &&
+                                            o.time === s1
+                                        );
+                                        if (!occ1) continue;
+
+                                        const occ1OrigD = occ1.day, occ1OrigS = occ1.time;
+
+                                        for (let d2 of days) {
+                                            for (let s2 of allAltSlots) {
+                                                if ((d2 === d1 && s2 === s1) || (d2 === d && s2 === sl)) continue;
+                                                if (!isSlotAllowedForEntry(occ1, d2, s2)) continue;
+
+                                                // ករណី (d2, s2) ទំនេរសម្រាប់ occ1
+                                                const tempWithoutBoth = list.filter(x => x.id !== blk.id && x.id !== occ1.id);
+                                                if (
+                                                    isSlotFree(tempWithoutBoth, occ1.name, occ1.className, occ1.sub, d2, s2) &&
+                                                    isSlotFree(tempWithoutBoth, blk.name, blk.className, blk.sub, d1, s1)
+                                                ) {
+                                                    occ1.day = d2;
+                                                    occ1.time = s2;
+                                                    blk.day = d1;
+                                                    blk.time = s1;
+
+                                                    if (isSlotFree(list, task.teacherName, task.className, task.sub, d, sl)) {
+                                                        list.push({
+                                                            id: Date.now() + Math.random(),
+                                                            name: task.teacherName,
+                                                            gender: task.gender,
+                                                            phone: task.phone,
+                                                            role: assignedRole,
+                                                            day: d,
+                                                            time: sl,
+                                                            className: task.className,
+                                                            sub: task.sub
+                                                        });
+                                                        needed--;
+                                                        extraPlaced++;
+                                                        placedOne = true;
+                                                        break;
+                                                    }
+
+                                                    blk.day = blkOrigD;
+                                                    blk.time = blkOrigS;
+                                                    occ1.day = occ1OrigD;
+                                                    occ1.time = occ1OrigS;
+                                                }
+                                            }
+                                            if (placedOne) break;
+                                        }
+                                        if (placedOne) break;
+                                    }
+                                    if (placedOne) break;
+                                }
+                                if (placedOne) break;
+                            }
+                            if (placedOne) break;
+                        }
+                        if (placedOne) break;
+                    }
+
+                    if (!placedOne) break;
+                }
+
+                if (needed > 0) {
+                    stillFailed.push({ task, remainingHours: needed });
+                }
+            }
+
+            return { stillFailed, extraPlaced };
+        };
+        if (finalFailed.length > 0) {
+            const chainSwapped = tryTwoStepChainSwapForLeftovers(workingEntries, finalFailed);
+            finalFailed = chainSwapped.stillFailed;
+            bestResult.placedHours += chainSwapped.extraPlaced;
+        }
         const getSessionEntriesForClass = (list, cName, day, sessionSlots) =>
             list.filter(e => e.className === cName && e.day === day && sessionSlots.includes(e.time) && !isOfficeSub(e.sub));
 
