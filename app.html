@@ -411,7 +411,7 @@
 <div id="advancedModal" class="modal">
     <div class="modal-content">
         <span class="close-btn" onclick="closeAdvancedModal()">&times;</span>
-        <h3 style="color: #1a5276; font-family: 'Khmer OS Muol Light'; text-align: center; margin: 0 0 10px 0;">⚙️ ប្រព័ន្ធកំណត់ថ្នាក់ មុខវិជ្ជា និងចែកកាលវិភាគគ្រូទាំងអស់ស្វ័យប្រវត្តិ</h3>
+        <h3 style="color: #1a5276; font-family: 'Khmer OS Muol Light'; text-align: center; margin: 0 0 2px 0;">⚙️ ប្រព័ន្ធកំណត់ថ្នាក់ មុខវិជ្ជា និងចែកកាលវិភាគគ្រូទាំងអស់ស្វ័យប្រវត្តិ</h3>
         
         <div class="adv-tabs">
             <button type="button" class="adv-tab-btn active" id="tabBtnStep1" onclick="switchAdvTab(1)">📚 ជំហានទី ១៖ កំណត់ឈ្មោះថ្នាក់ និងមុខវិជ្ជាតាមថ្នាក់</button>
@@ -430,16 +430,16 @@
             <div id="classConfigsContainer" class="class-configs-grid"></div>
 
             <div style="text-align: right; margin-top: 12px; border-top: 1px solid #ddd; padding-top: 10px;">
-                <button type="button" onclick="switchAdvTab(2)" style="background: #1a5276; color: white; border: none; padding: 7px 16px; border-radius: 5px; font-weight: bold; cursor: pointer;">បន្តទៅជំហានទី ២ (បញ្ចូលឈ្មោះគ្រូទាំងអស់) ➔</button>
+                <button type="button" onclick="switchAdvTab(2)" style="background: #1a5276; color: white; border: none; padding: 4px 11px; border-radius: 5px; font-weight: bold; cursor: pointer;">បន្តទៅជំហានទី ២ (បញ្ចូលឈ្មោះគ្រូទាំងអស់) ➔</button>
             </div>
         </div>
-
         <!-- ជំហានទី ២ -->
         <div id="advPanel2" class="adv-panel">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; background: #fef9e7; padding: 8px; border-radius: 6px; border: 1px solid #f1c40f; margin-bottom: 10px;">
-                <div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; background: #fef9e7; padding: 6px; border-radius: 4px; border: 1px solid #f1c40f; margin-bottom: 8px;">
+                <div> 
+                    <div style="grid-column: span 1;"></div>
                     <label style="font-weight: bold; font-size: 10.5px;">ទម្រង់ម៉ោងបង្រៀន (លំនាំដើម)៖</label>
-                    <select id="advBlockHours" style="width: 100%; font-size: 10.5px;">
+                    <select id="advBlockHours" style="width: 80%; font-size: 10.5px;">
                         <option value="2" selected>២ ម៉ោងជាប់គ្នា (បើសល់ ១ ដាក់ ១)</option>
                         <option value="2_skip">២ ម៉ោងជាប់គ្នា + មុខវិជ្ជាដូចគ្នាចន្លោះ ១ ថ្ងៃៗ</option>
                         <option value="2_consecutive_days">២ ម៉ោងជាប់គ្នា + មុខវិជ្ជាដូចគ្នាថ្ងៃជាប់គ្នា</option>
@@ -448,10 +448,10 @@
                         <option value="1_consecutive_days">១ ម៉ោង + មុខវិជ្ជាដូចគ្នាថ្ងៃជាប់គ្នា</option>
                     </select>
                 </div>
-                <div>
+                <div style="grid-column: span 3;">
                     <label style="font-weight: bold; font-size: 10.5px;">ម៉ោងព្រឹក / ម៉ោងល្ងាចអតិបរមា៖</label>
                     <div style="display: flex; gap: 4px;">
-                        <select id="advMorningCount" style="width: 50%; font-size: 10px;">
+                        <select id="advMorningCount" style="width: 20%; font-size: 10px;">
                             <option value="5">ព្រឹក ៥ ម៉ោង</option>
                             <option value="4" selected>ព្រឹក ៤ ម៉ោង</option>
                             <option value="3">ព្រឹក ៣ ម៉ោង</option>
@@ -459,7 +459,7 @@
                             <option value="1">ល្ងាច ១ ម៉ោង</option>
                             <option value="0">គ្មានព្រឹក</option>
                         </select>
-                        <select id="advAfternoonCount" style="width: 50%; font-size: 10px;">
+                        <select id="advAfternoonCount" style="width: 20%; font-size: 10px;">
                             <option value="5">ល្ងាច ៥ ម៉ោង</option>
                             <option value="4" selected>ល្ងាច ៤ ម៉ោង</option>
                             <option value="3">ល្ងាច ៣ ម៉ោង</option>
@@ -467,11 +467,16 @@
                             <option value="1">ល្ងាច ១ ម៉ោង</option>
                             <option value="0">គ្មានល្ងាច</option>
                         </select>
-                    </div>
+                        <span style="font-size: 10px; font-weight: bold; color: #6c3483; margin-left: 4px;">🌇ល្ងាចរួម៖</span>
+                        <span id="globalAfternoonDayCheckboxes" style="display: inline-flex; flex-wrap: wrap; gap: 5px; font-size: 10px;"></span>
+                        <button type="button" onclick="applyGlobalAfternoonDaysToAllTeachers(true)" style="background: #8e44ad; color: white; border: none; padding: 2px 8px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 9px;">
+                    ✓ អនុវត្តទាំងអស់
+                    </button>
+                     </div>
                 </div>
-                <div style="grid-column: span 2;">
-                    <span style="font-size: 10.5px; color: #7d6608; font-weight: bold;">💡 ក្នុងជួរគ្រូម្នាក់ៗខាងក្រោម៖</span>
-                    <span style="font-size: 10px; color: #444;">អាចជ្រើស <b>ថ្ងៃ</b>, <b>ពេលព្រឹក/ល្ងាច</b> និងកំណត់ <b>ចាប់ពីម៉ោង ... ដល់ម៉ោង ...</b> ដាច់ដោយឡែកសម្រាប់គ្រូម្នាក់ៗបាន ហើយបន្ទាប់ពីគ្រីសមុខវិជ្ជា អាចជ្រើស <b>ថ្ងៃ និងម៉ោងជាក់លាក់</b> ផ្ទាល់បាន។</span>
+                <div style="grid-column: span 1.5;">
+                    <span style="font-size: 8px; color: #7d6608; font-weight: bold;">💡ក្គ្រូម្នាក់ៗ៖</span>
+                    <span style="font-size: 8px; color: #444;">អាចជ្រើស <b>ថ្ងៃ</b>, <b>ព្រឹក/ល្ងាច</b>និងកំណត់ <b>ចាប់ពីម៉ោង...ដល់ម៉ោង...</b>សម្រាប់គ្រូម្នាក់ៗបាន ហើយបន្ទាប់ពីគ្រីសមុខវិជ្ជា អាចជ្រើស <b>ថ្ងៃ និងម៉ោងជាក់លាក់</b> ផ្ទាល់បាន។</span>
                 </div>
             </div>
 
@@ -502,7 +507,7 @@
                 <label style="font-size: 11px; color: #c0392b; font-weight: bold; cursor: pointer;">
                     <input type="checkbox" id="replaceOldScheduleCheck" checked> លុបកាលវិភាគចាស់ចោល មុននឹងចែកកាលវិភាគថ្មីទាំងអស់
                 </label>
-                <div style="display: flex; gap: 8px;">
+                <div style="display: flex; gap: 4px;">
                     <button type="button" onclick="switchAdvTab(1)" style="background: #7f8c8d; color: white; border: none; padding: 7px 14px; border-radius: 5px; cursor: pointer;">⬅ ត្រឡប់ទៅកំណត់ថ្នាក់</button>
                     <button type="button" onclick="batchAutoDivideAllTeachers()" style="background: #27ae60; color: white; border: none; padding: 8px 18px; border-radius: 5px; font-weight: bold; font-size: 12.5px; cursor: pointer;">🚀 ចែកកាលវិភាគស្វ័យប្រវត្តិសម្រាប់គ្រូទាំងអស់</button>
                 </div>
@@ -551,7 +556,51 @@
 
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const daysKh = ["ចន្ទ", "អង្គារ", "ពុធ", "ព្រហស្បតិ៍", "សុក្រ", "សៅរ៍"];
+    let globalAfternoonDays = JSON.parse(localStorage.getItem('advGlobalAfternoonDays')) || [...days];
+    function saveGlobalAfternoonDays() {
+        localStorage.setItem('advGlobalAfternoonDays', JSON.stringify(globalAfternoonDays));
+    }
 
+    function renderGlobalAfternoonDaysBar() {
+        const box = document.getElementById('globalAfternoonDayCheckboxes');
+        if (!box) return;
+        box.innerHTML = days.map((dVal, idx) => {
+            const checked = globalAfternoonDays.includes(dVal) ? "checked" : "";
+            return `<label style="display:inline-flex; align-items:center; gap:2px; cursor:pointer;">
+                <input type="checkbox" ${checked} onchange="toggleGlobalAfternoonDay('${dVal}')">${daysKh[idx]}
+            </label>`;
+        }).join("");
+    }
+
+    function toggleGlobalAfternoonDay(dayVal) {
+        const pos = globalAfternoonDays.indexOf(dayVal);
+        if (pos > -1) {
+            globalAfternoonDays.splice(pos, 1);
+        } else {
+            globalAfternoonDays.push(dayVal);
+        }
+        saveGlobalAfternoonDays();
+        applyGlobalAfternoonDaysToAllTeachers(false);
+    }
+
+    function resetGlobalAfternoonDays() {
+        globalAfternoonDays = [...days];
+        saveGlobalAfternoonDays();
+        renderGlobalAfternoonDaysBar();
+        applyGlobalAfternoonDaysToAllTeachers(false);
+    }
+
+    function applyGlobalAfternoonDaysToAllTeachers(showNotice = true) {
+        normalizeMasterTeachers();
+        masterTeachers.forEach(t => {
+            t.afternoonDays = [...globalAfternoonDays];
+        });
+        saveAdvConfigs();
+        renderTeachersMasterTable();
+        if (showNotice) {
+            alert("✅ បានអនុវត្តថ្ងៃល្ងាចរួមលើគ្រូទាំងអស់រួចរាល់!");
+        }
+    }
     function normalizeMasterTeachers() {
         const gStartM = document.getElementById('globalStartMorning')?.value || "07:00";
         const gEndM = document.getElementById('globalEndMorning')?.value || "11:00";
@@ -644,6 +693,7 @@
         }
         normalizeMasterTeachers();
         renderClassConfigs();
+        renderGlobalAfternoonDaysBar();
         renderTeachersMasterTable();
         document.getElementById('advancedModal').style.display = "block";
     }
@@ -659,6 +709,8 @@
         document.getElementById('advPanel2').classList.toggle('active', step === 2);
         if (step === 1) renderClassConfigs();
         if (step === 2) renderTeachersMasterTable();
+        renderGlobalAfternoonDaysBar(); // 👈 បន្ថែមជួរនេះ
+        renderTeachersMasterTable();
     }
 
     function saveAdvConfigs() {
@@ -858,8 +910,8 @@
         t.afternoonDays.push(dayVal);
     }
     saveAdvConfigs();
-    }
-
+    renderTeachersMasterTable();
+    }   
     function updateTeacherSessionAndRange(tIndex, field, val) {
         masterTeachers[tIndex][field] = val;
         saveAdvConfigs();
