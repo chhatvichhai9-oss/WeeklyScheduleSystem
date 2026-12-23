@@ -2425,25 +2425,56 @@
         const baseDate = dateInput ? new Date(dateInput) : new Date();
         const startDayIndex = baseDate.getDay();
 
-        // កំណត់លំដាប់អាទិភាពតួនាទី៖ ១. នាយក | ២. ទីចាត់ការ/រដ្ឋបាល | ៣. គ្រូបន្ទុកថ្នាក់ | ៤. គ្រូបង្រៀន
+        // កំណត់លំដាប់អាទិភាពតួនាទី៖
+        // ១. នាយក / នាយិកា
+        // ២. នាយករង / នាយិការង
+        // ៣. គណនី
+        // ៤. បេឡា
+        // ៥. លេខា
+        // ៦. តួនាទីផ្សេងៗក្រៅពីគ្រូបង្រៀន និងគ្រូបន្ទុកថ្នាក់
+        // ៧. គ្រូបន្ទុកថ្នាក់
+        // ៨. គ្រូបង្រៀន
         const getRoleRank = (roleStr = "") => {
             const r = roleStr.trim();
-            if (r.includes("នាយក")) return 1;
-            if (r.includes("ទីចាត់ការ") || r.includes("រដ្ឋបាល") || r.includes("ការិយាល័យ") || r.toLowerCase().includes("office")) return 2;
-            if (r.includes("បន្ទុក")) return 3;
-            if (r.includes("គ្រូ")) return 4;
-            return 5;
+            const rLower = r.toLowerCase();
+
+            // ពិនិត្យនាយករង / នាយិការង មុន នាយក / នាយិកា
+            if (r.includes("នាយករង") || r.includes("នាយិការង")) return 2;
+            if (r.includes("នាយក") || r.includes("នាយិកា")) return 1;
+            if (r.includes("គណនី")) return 3;
+            if (r.includes("បេឡា")) return 4;
+            if (r.includes("លេខា")) return 5;
+
+            const isHomeroom = r.includes("បន្ទុក");
+            const isTeacherOnly = r.includes("គ្រូបង្រៀន") || (!isHomeroom && r.includes("គ្រូ"));
+
+            if (isHomeroom) return 7;
+            if (isTeacherOnly || r === "") return 8;
+
+            // ក្រៅពីគ្រូបង្រៀន និងគ្រូបន្ទុកថ្នាក់ (រួមទាំង ទីចាត់ការ/រដ្ឋបាល/ការិយាល័យ/office)
+            if (r.includes("ទីចាត់ការ") || r.includes("រដ្ឋបាល") || r.includes("ការិយាល័យ") || rLower.includes("office")) {
+                return 6;
+            }
+            return 6;
+        };
+
+        const getPrimaryRoleForSort = (tName) => {
+            const rows = entries.filter(e => e.name === tName);
+            const roles = rows.map(e => (e.role || "").trim()).filter(Boolean);
+            if (roles.length === 0) return "";
+            // បើមានតួនាទីមិនមែនគ្រូបង្រៀន/បន្ទុកថ្នាក់ ឱ្យអាទិភាពយកមកវាស់ rank មុន
+            const nonTeaching = roles.find(r => !r.includes("គ្រូបង្រៀន") && !r.includes("បន្ទុក"));
+            if (nonTeaching) return nonTeaching;
+            const homeroom = roles.find(r => r.includes("បន្ទុក"));
+            return homeroom || roles[0];
         };
 
         const teachers = [...new Set(entries.map(e => e.name).filter(Boolean))].sort((a, b) => {
-            const infoA = entries.find(e => e.name === a) || { role: "" };
-            const infoB = entries.find(e => e.name === b) || { role: "" };
-            const rankA = getRoleRank(infoA.role);
-            const rankB = getRoleRank(infoB.role);
+            const rankA = getRoleRank(getPrimaryRoleForSort(a));
+            const rankB = getRoleRank(getPrimaryRoleForSort(b));
             if (rankA !== rankB) return rankA - rankB;
             return a.localeCompare(b, 'km');
         });
-
         if (teachers.length === 0) return;
         const dirName = document.getElementById('directorName').value || "............................";
         const chan = document.getElementById('chanDate').value || "";
