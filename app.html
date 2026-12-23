@@ -2439,8 +2439,8 @@
             const rLower = r.toLowerCase();
 
             // ពិនិត្យនាយករង / នាយិការង មុន នាយក / នាយិកា
-            if (r.includes("នាយករង") || r.includes("នាយិការង")) return 2;
-            if (r.includes("នាយក") || r.includes("នាយិកា")) return 1;
+            if (r.includes("នាយករង") || r.includes("នាយការង") || r.includes("នាយិការង")) return 2;
+            if (r.includes("នាយក") || r.includes("នាយកា") || r.includes("នាយិកា")) return 1;
             if (r.includes("គណនី")) return 3;
             if (r.includes("បេឡា")) return 4;
             if (r.includes("លេខា")) return 5;
